@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Родословная Кугаевских — 17 поколений (~1570–2027) и архив документов</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fcfaf4;
+      --ink: #26201a;
+      --muted: #6b5e51;
+      --line: #d7ccb9;
+      --accent: #7a3e2d;
+      --accent-dark: #5c2b1e;
+      --doc: #246b45;
+      --doc-bg: #e7f4ec;
+      --idx: #235789;
+      --idx-bg: #e8f1fa;
+      --fam: #9a6700;
+      --fam-bg: #fdf5df;
+      --hyp: #6c5ce7;
+      --hyp-bg: #f0edfd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      background: radial-gradient(circle at top, #fbf8f1 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .sans { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    header {
+      border-bottom: 2px solid var(--line);
+      background: linear-gradient(180deg, #efe8d9 0%, #f7f3ea 100%);
+      padding: 32px 24px 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2.05rem;
+      letter-spacing: 0.02em;
+      color: #2b1d16;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 860px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    .b-doc { color: var(--doc); background: var(--doc-bg); border-color: #b7dfc7; }
+    .b-idx { color: var(--idx); background: var(--idx-bg); border-color: #bbd4ee; }
+    .b-fam { color: var(--fam); background: var(--fam-bg); border-color: #edd79b; }
+    .b-hyp { color: var(--hyp); background: var(--hyp-bg); border-color: #d2c8fb; }
+
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .doc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--accent-dark);
+      background: #f5ebe0;
+      border: 1px solid #d9bfa8;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .doc-chip:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .doc-chip.ext {
+      color: #1f4f7a;
+      background: #ebf3fb;
+      border-color: #b7d2ec;
+    }
+    .doc-chip.ext:hover {
+      background: #235789;
+      color: #fff;
+      border-color: #235789;
+    }
+
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .pedigree {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gen-row {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 3px 14px rgba(45, 32, 20, 0.04);
+      position: relative;
+    }
+    .gen-row.target {
+      border-style: dashed;
+      border-color: var(--hyp);
+      background: #faf8ff;
+    }
+    .gen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 12px;
+    }
+    .person-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .person-card.direct {
+      border-left: 4px solid var(--accent);
+    }
+    .person-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+      border-color: var(--accent);
+    }
+    .person-name { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
+    .person-meta {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .connector {
+      text-align: center;
+      color: var(--accent);
+      font-size: 1.1rem;
+      line-height: 1;
+      margin: -6px 0;
+      user-select: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: #efe8d9; color: #3a2a20; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+
+    .timeline {
+      border-left: 3px solid var(--accent);
+      padding-left: 22px;
+      margin-left: 10px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 18px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+    }
+    .tl-year {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .archive-section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .archive-section h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .archive-desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+    .rgada-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .rgada-card {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-top: 3.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rgada-card.charter-card {
+      grid-column: 1 / -1;
+      border-top-color: #722f23;
+      background: #fbf5e8;
+    }
+    .rgada-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .rgada-title {
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: var(--accent);
+    }
+    .rgada-cipher {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e4f7d;
+      background: #e7f0fa;
+      border: 1px solid #b5cfe9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .rgada-quote {
+      background: #fff;
+      border-left: 3px solid #c9a66b;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: #2b2119;
+    }
+    .rgada-proof {
+      background: #eef6f0;
+      border: 1px solid #bddac6;
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #1c472f;
+    }
+    .rgada-src {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    details.charter-details summary {
+      cursor: pointer;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #722f23;
+      padding: 4px 0;
+    }
+    details.charter-details .rgada-quote {
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.9rem;
+    }
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .doc-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .doc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(45, 32, 20, 0.12);
+      border-color: var(--accent);
+    }
+    .doc-thumb {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      object-position: top center;
+      background: #231d18;
+      border-bottom: 1px solid var(--line);
+      display: block;
+    }
+    .doc-card-body {
+      padding: 10px 12px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .doc-card-title { font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+    .doc-card-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.38; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 18, 12, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      max-width: 670px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal h3 { margin: 0 0 10px; color: var(--accent); padding-right: 36px; }
+    .modal-close {
+      float: right;
+      border: none;
+      background: #e9e0d0;
+      border-radius: 6px;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .modal-close:hover { background: #dcccb3; }
+
+    .lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 12, 9, 0.9);
+      z-index: 200;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #f6efe4;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+      flex-wrap: wrap;
+    }
+    .lightbox-title { font-weight: 700; font-size: 0.98rem; }
+    .lightbox-sub { font-size: 0.82rem; color: #cfc3b3; }
+    .lightbox-actions { display: flex; gap: 8px; align-items: center; }
+    .lb-btn {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .lightbox-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: calc(100vh - 115px);
+      border-radius: 6px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.6);
+      cursor: zoom-in;
+      transition: max-width 0.15s ease, max-height 0.15s ease;
+    }
+    .lightbox-stage img.zoomed {
+      max-width: none;
+      max-height: none;
+      width: 185%;
+      cursor: zoom-out;
+    }
+
+    .checklist li { margin-bottom: 10px; }
+    code {
+      background: #efe7d9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 18px 14px 16px; }
+      header h1 { font-size: 1.35rem; line-height: 1.25; }
+      header p { font-size: 0.9rem; }
+      main { padding: 0 10px; margin: 14px auto 40px; }
+      .tabs { gap: 6px; }
+      .tab-btn { font-size: 0.82rem; padding: 7px 11px; }
+      .gen-row { padding: 12px 12px 14px; }
+      .cards { grid-template-columns: 1fr; }
+      .rgada-grid { grid-template-columns: 1fr; }
+      .doc-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+      .doc-thumb { height: 125px; }
+      .archive-section { padding: 14px 12px; }
+      #relatives { overflow-x: auto; }
+      table { font-size: 0.82rem; min-width: 620px; }
+      .modal { padding: 16px; }
+      .lightbox-backdrop { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Род Кугаевских: 17 поколений (~1570–2027 — 455 лет сибирской истории!)</h1>
+    <p>Рождественский погост / д. Кугаева → д. Байкалова → выселок Березянский (д. Берёзовка) → г. Ханты-Мансийск → с. Елизарово → пгт Октябрьское</p>
+    <div class="legend">
+      <span class="badge b-doc">● Подлинный архивный скан</span>
+      <span class="badge b-idx">● Выписка РГАДА (1623–1763)</span>
+      <span class="badge b-fam">● Семейные сведения</span>
+      <span class="badge b-hyp">● К проверке (ЗАГС / РГАДА)</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tree">Прямое древо (17 поколений)</button>
+      <button class="tab-btn" data-tab="archive">📜 Архив документов (сканы)</button>
+      <button class="tab-btn" data-tab="relatives">Семья и родня (1660–1897)</button>
+      <button class="tab-btn" data-tab="timeline">Историческая хроника (1610–2027)</button>
+      <button class="tab-btn" data-tab="roadmap">Следующие цели (Том II)</button>
+      <a class="tab-btn" href="gift_booklet.html" style="text-decoration:none; background:#f5ecdc; border-color:#c9a66b; color:#6b2d20;">🎁 Семейная книга (12 стр. A4)</a>
+    </div>
+
+    <!-- TAB 1: PEDIGREE (17 GENERATIONS!) -->
+    <section id="tree" class="panel active">
+      <div class="pedigree">
+        <!-- Gen 16 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение XVI — Пра(13)дед (эпоха Ивана Грозного и похода Ермака!!)</span>
+            <span>~1570-е – нач. XVII в.</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="savely">
+              <div class="person-name">Савелий Самойлов</div>
+              <div class="person-meta">Тобольский уезд • отец Самойло (~1545) • четверо сыновей в Дозорной книге 1623 г.: Василий (Васька), Поспелко (Андрей), Тренько, Десятка Кугаевские</div>
+              <span class="badge b-idx">Дозорная книга 1623 г. (РГАДА / ВГД № 178841)</span>
+              <div class="doc-links">
+                <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Роспись Савелия Самойлова (ВГД № 178841)</a>
+                <a class="doc-chip ext" href="https://forum.vgd.ru/post/8145/178841/p5475004.htm#pp5475004" target="_blank" rel="noopener">📜 Сосед 1620 г.: литвин Ян Куга/Куча</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 15 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение XV — Пра(12)дед (Дозорная книга 1623 г. — брат основателя Кугаево!)</span>
+            <span>~1600 – 1623+</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="pospelko">
+              <div class="person-name">Андрей (мирское имя — Поспелко) Савельев Кугаевской</div>
+              <div class="person-meta">Тобольский уезд • родной брат Васьки Савельева Кугаевского («пашни 26 чети, перелогу 20 чети, сена 500 копен») • сыновья: Ларка (Ларион) и Григорий (~1645) Поспеловы/Кугаевские</div>
+              <span class="badge b-idx">Дозорная книга 1623 + Перепись 1681–1683 гг.</span>
+              <div class="doc-links">
+                <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Дозорная книга 1623 г. (ВГД № 178841)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 14 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение XIV — Пра(11)дед (ПОДТВЕРЖДЁН В ПЕРЕПИСИ ЛЬВА ПОСКОЧИНА 1681–1683 гг.!)</span>
+            <span>~1630 – 1683+</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="larion">
+              <div class="person-name">Ларион («Ларка») Андреев Поспелов / Кугаевской</div>
+              <div class="person-meta">д. Байкалова (Бронникова тож) на р. Салаирке • «сказал: родился де он в той же Бронникове деревне. У него сын Максимко 23 лет» (23 в ~1683 → 50 в 1710!)</div>
+              <span class="badge b-idx">Перепись Поскочина 1681–1683 (РГАДА Ф. 214 оп. 5 д. 261)</span>
+              <div class="doc-links">
+                <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Выписка 1681–1683 гг. (ВГД № 178841)</a>
+                <a class="doc-chip ext" href="https://online.archives.ru/" target="_blank" rel="noopener">🏛️ РГАДА Ф. 214 оп. 5 д. 261</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 13 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение XIII — Пра(10)дед и пра(10)бабушка (Петровская перепись С. У. Ремезова 1710 г.!)</span>
+            <span>~1660 – 1710+</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="maksim_l">
+              <div class="person-name">Максим Ларионов Кугаевской & жена Арина</div>
+              <div class="person-meta">род. ~1660 (оба по 50 лет в 1710 г.) • оброчный крестьянин д. Байкаловой • переписан лично Семёном Ремезовым! • дети: Парфён (15), Калина (1), Татьяна (19), Авдотья (10), Авдотья (7)</div>
+              <span class="badge b-idx">Перепись 1710 г.: РГАДА Ф. 214 оп. 1 д. 1320</span>
+              <div class="doc-links">
+                <a class="doc-chip ext" href="https://forum.vgd.ru/6043/171801/" target="_blank" rel="noopener">🔗 Выписка 1710 г. д. Байкалова (ВГД № 171801)</a>
+                <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Роспись Кугаевских (ВГД № 178841)</a>
+                <a class="doc-chip ext" href="http://census1710.narod.ru/perepis/214_1_1320.htm" target="_blank" rel="noopener">📜 Перепись С. У. Ремезова (census1710)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 12 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение XII — Пра(9)дед</span>
+            <span>~1695 – 1751</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="parfen_m">
+              <div class="person-name">Парфён Максимов Кугаевских</div>
+              <div class="person-meta">род. ~1695 (15 лет в 1710 г.) — ум. в 1751 г. • д. Байкалова • сыновья: Назар (~1728) и Михайло (взят в рекруты в 1758 г., Семилетняя война!)</div>
+              <span class="badge b-idx">Перепись 1710 + 3-я ревизия 1763 (РГАДА д. 3578)</span>
+              <div class="doc-links">
+                <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Выписка 1710 и 1763 гг. (ВГД № 178841)</a>
+                <a class="doc-chip ext" href="https://forum.vgd.ru/6043/171801/" target="_blank" rel="noopener">🔗 Перепись 1710 г. (ВГД № 171801)</a>
+                <a class="doc-chip ext" href="https://online.archives.ru/" target="_blank" rel="noopener">🏛️ РГАДА Ф. 350 оп. 2 д. 3578</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 11 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение XI — Пра(8)дед и пра(8)бабушка (100% тройная стыковка 1763 → 1791!)</span>
+            <span>~1728 – 1763+</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="nazar_p">
+              <div class="person-name">Назар Парфёнов Кугаевских & Васса Никитина</div>
+              <div class="person-meta">род. ~1728 (35 лет в 1763 г.) • жена Васса Никитина из д. Луговой • дети в 1763→1791: Парфён (17→46), Кирило (4→33), Ульяна (9→36), Афанасий (6), Степанида (15)</div>
+              <span class="badge b-doc">Отчества всех 3 детей в сканах 1791 г.</span>
+              <span class="badge b-idx">3-я ревизия 1763: РГАДА Ф. 350 оп. 2 д. 3578</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/007577884_00864.jpg" data-lb-title="1791 г. — Сын Парфён Назаров (46 лет, в 1763 г. было 17!)" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, DGS 007577884, кадр 864 • Двор № 35">📜 Сын Парфён (1791, к. 864)</a>
+                <a class="doc-chip" href="docs/007577884_00865.jpg" data-lb-title="1791 г. — Сын Кирилл Назаров (33 года, в 1763 г. было 4!)" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 865 • Двор № 45">📜 Сын Кирилл (1791, к. 865)</a>
+                <a class="doc-chip" href="docs/007577884_00859.jpg" data-lb-title="1791 г. — Дочь Ульяна Назарова (36 лет, в 1763 г. было 9!)" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 859 • Двор № 1">📜 Дочь Ульяна (1791, к. 859)</a>
+                <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 3-я ревизия 1763 г. (ВГД № 178841)</a>
+                <a class="doc-chip ext" href="https://online.archives.ru/" target="_blank" rel="noopener">🏛️ РГАДА Ф. 350 оп. 2 д. 3578</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 10 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение X — Пра(7)дед и пра(7)бабушка (найдены в Исповедной ведомости 1791 г.!)</span>
+            <span>~1745 – 1791+</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="parfen">
+              <div class="person-name">Парфён Назаров Кугаев & Настасья Игнатьева</div>
+              <div class="person-meta">Парфён: 17 в 1763, 46 в 1791 (~1745) • Настасья Игнатьева: 56 в 1791 (~1735) • д. Байкалова, Двор № 35 • дети: Данил (24), Филат (14), Параскева (19), Фекла (17)</div>
+              <span class="badge b-doc">Скан 1791: DGS 007577884 к. 864</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/007577884_00864.jpg" data-lb-title="Исповедная ведомость 1791 г. — Двор № 35: Парфён Назаров (46), Настасья Игнатьева (56), Данил (24), Анна Фёдорова (24), Еремей (2)" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, DGS 007577884, кадр 864 • д. Байкалова">📜 Скан 1791 (Двор № 35)</a>
+                <a class="doc-chip" href="docs/007577884_00865.jpg" data-lb-title="Исповедная ведомость 1791 г. — Двор № 45: родной брат Кирилл Назаров (33)" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 865 • д. Байкалова">📜 Брат Кирилл (к. 865)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 9 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение IX — Пра(6)дед и пра(6)бабушка (за 27 лет ДО восстания Костюшко!)</span>
+            <span>~1767 – 1849</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="danila">
+              <div class="person-name">Данило Парфёнов Кугаев(ский) & Анна Фёдорова</div>
+              <div class="person-meta">Данило: 24 в 1791, 68 в 1834, ум. 1849 (~1767) • жена Анна Фёдорова: 24 в 1791 (~1767) • д. Байкалова, коренной государственный крестьянин</div>
+              <span class="badge b-doc">Сканы 1791 (к. 864) и 1850 (к. 347)</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/007577884_00864.jpg" data-lb-title="Исповедная ведомость 1791 г. — Двор № 35: Данил (24), жена Анна Фёдорова (24), сын Еремей (2)" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 864 • д. Байкалова">📜 Скан 1791 (к. 864)</a>
+                <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия, 12 декабря 1850 г. — Семья № 64: Данило Парфёнов (~1767–1849)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, DGS 007577705, кадр 347 • д. Байкалова">📜 Скан 1850 (к. 347)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 8 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение VIII — Пра(5)дед (глава огромного байкаловского двора)</span>
+            <span>~1788 – 1853</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="eremey">
+              <div class="person-name">Еремей Данилов Кугаевский</div>
+              <div class="person-meta">род. ~1788 (46 в 1834, 62 в 1850) — ум. в 1853 г. • 6 сыновей: Матвей, Семён, Яков, Леонтий, Иван, Степан</div>
+              <span class="badge b-doc">Ревизии 1850 и 1858 гг.</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/007577884_00864.jpg" data-lb-title="Исповедная ведомость 1791 г. — Еремей Данилов в возрасте 2 лет (Двор № 35)" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 864">📜 2 года (1791)</a>
+                <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — Еремей Данилов (62) и его отец Данило Парфёнов" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, кадр 347">📜 1850 (к. 347)</a>
+                <a class="doc-chip" href="docs/007577705_00348.jpg" data-lb-title="9-я ревизия 1850 г. — Сыновья Еремея Данилова (Семён, Яков, Леонтий, Иван, Степан)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, кадр 348">📜 1850 (к. 348)</a>
+                <a class="doc-chip" href="docs/007577788_00797.jpg" data-lb-title="10-я ревизия, 22 июня 1858 г. — Еремей Данилов (ум. 1853) и Степан Матвеев (29½)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 802, кадр 797">📜 1858 (к. 797)</a>
+                <a class="doc-chip" href="scans/007586843_00209.jpg" data-lb-title="Перепись 1897 г. — Сын Еремея: Семён Еремеев (81 г., род. ~1816)" data-lb-sub="ГАТ Ф. И-417 оп. 2 д. 4076, Лист № 28, кадр 00209">📄 Сын Семён 81 г. (1897)</a>
+              </div>
+            </div>
+            <div class="person-card" data-id="nastasya">
+              <div class="person-name">1-я жена (мать Матвея) & 2-я жена Настасья Васильева</div>
+              <div class="person-meta">Настасья Васильева: 43 года в 1850 г., 50 лет в 1858 г. (род. ~1807–1808)</div>
+              <span class="badge b-doc">Ревизии 1850 (к. 347) и 1858 (к. 797)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 7 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение VII — Пра(4)дед (прямой тёзка Матвея!)</span>
+            <span>~1805–1811 — до 1834</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="matvey_e">
+              <div class="person-name">Матвей Еремеев Кугаевский</div>
+              <div class="person-meta">Старший сын Еремея Данилова, отец Степана Матвеева (~1828) • выбыл до 8-й ревизии 1834 г.</div>
+              <span class="badge b-doc">1850 и 1858: «Еремея Данилова внукъ Степанъ Матвѣевъ»</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — Запись о сыне Матвея Еремеева: «внукъ Степанъ Матвѣевъ»" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, кадр 347">📜 Скан 1850 (к. 347)</a>
+                <a class="doc-chip ext" href="https://www.familysearch.org/en/search/catalog/koha:720262" target="_blank" rel="noopener">🔗 Метрики Липово 1807–1844</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 6 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение VI — Прапрапрапрадед и его супруга (переселились в выселок Березянский!)</span>
+            <span>~1828 – 1897+</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="stepan">
+              <div class="person-name">Степан (Стефан) Матвеев Кугаевский</div>
+              <div class="person-meta">род. ~1828 (6 в 1834 • 22 в 1850 • 29½ в 1858 • 42 в 1870 • 48 в 1876 • 71 в 1897!) • д. Байкалова → выс. Березянский</div>
+              <span class="badge b-doc">Подтверждено 5 сканами (1850–1897)</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — Степан Матвеев (22) и сын Михайло (½ г.)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, кадр 347">📜 1850</a>
+                <a class="doc-chip" href="docs/007577788_00797.jpg" data-lb-title="10-я ревизия 1858 г. — Степан Матвеев (29½), Анна Андреева (29), Михайло (8)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 802, кадр 797">📜 1858</a>
+                <a class="doc-chip" href="docs/007583472_00952.jpg" data-lb-title="Исповедная ведомость 1870/71 г. — Двор № 251: Стефан Матвеев (42), Михаил (21), Пётр (11), «Михаилъ же» (5)" data-lb-sub="ГАТ Ф. И-130, оп. 1, д. 18, кадр 952 • д. Байкалова">📜 1870</a>
+                <a class="doc-chip" href="docs/007583472_00743.jpg" data-lb-title="Исповедная ведомость 1876 г. — Деревни Березовой Выселокъ: Стефан Матвеев (48), Михаил (27) + Марфа (23), Пётр (17), Михаил (10)" data-lb-sub="ГАТ Ф. И-130, оп. 1, д. 18, кадр 743">📜 1876</a>
+                <a class="doc-chip" href="scans/007586843_00155.jpg" data-lb-title="Перепись 1897 г. — Лист № 2: Степан Матвеев (71) и Анна Андреева (74)" data-lb-sub="ГАТ Ф. И-417 оп. 2 д. 4076, кадр 00155">📄 1897</a>
+              </div>
+            </div>
+            <div class="person-card" data-id="anna_af">
+              <div class="person-name">Анна Андреева Кугаевская</div>
+              <div class="person-meta">род. ~1823–1828 (22 в 1850 • 29 в 1858 • 45 в 1870 • 50 в 1876 • 74 в 1897) • мать обоих Михаилов, Петра и Анисии</div>
+              <span class="badge b-doc">Сканы 1850–1897</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 5 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение V — Прапрапрадед, обе жены, родные братья и дети</span>
+            <span>лето 1850 – 1897+</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="mikhail">
+              <div class="person-name">Михаил Степанов Кугаевский</div>
+              <div class="person-meta">род. лето 1850 г. (½ г. 12.12.1850 • 8 в 1858 • 21 в 1870 • 27 в 1876 • записан 55 в 1897) • 1-я жена Марфа Михайлова (1876), 2-я — Федосья Васильева</div>
+              <span class="badge b-doc">5 подлинных сканов (1850–1897)</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — Новорождённый Михайло Степанов (½ года!)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, кадр 347">📜 ½ г. (1850)</a>
+                <a class="doc-chip" href="docs/007583472_00743.jpg" data-lb-title="Исповедная ведомость 1876 г. — Михаил Степанов (27) и 1-я жена Марфа Михайлова (22)" data-lb-sub="ГАТ Ф. И-130, оп. 1, д. 18, кадр 743 • Деревни Березовой Выселокъ">📜 1-й брак (1876)</a>
+                <a class="doc-chip" href="scans/007586843_00210.jpg" data-lb-title="Перепись 1897 г. — Титульный лист двора Михаила Степанова Кугаевского" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, Лист № 29, кадр 00210">📄 Титул (1897)</a>
+                <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Семья Михаила Степанова Кугаевского (9 человек)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, Лист № 29, кадр 00211 • В строке № 4 — Константин Михайлович">📄 Семья (1897)</a>
+                <a class="doc-chip" href="scans/007586843_00213.jpg" data-lb-title="Перепись 1897 г. — Родной брат Пётр Степанов (40, соседний Лист № 30)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00213">📄 Брат Пётр (Л. 30)</a>
+              </div>
+            </div>
+            <div class="person-card" data-id="fedosya">
+              <div class="person-name">Федосья Васильева (2-я жена) & Марфа Михайлова (1-я жена)</div>
+              <div class="person-meta">Федосья (40 в 1897, мать Константина и 6 детей; ткание холста) • Марфа (22 в 1876)</div>
+              <span class="badge b-doc">Сканы 1876 и 1897</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/007583472_00743.jpg" data-lb-title="Исповедная ведомость 1876 г. — 1-я жена Марфа Михайлова (22)" data-lb-sub="ГАТ Ф. И-130, оп. 1, д. 18, кадр 743">📜 Марфа (1876)</a>
+                <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Строка № 2: Федосья Васильева Кугаевская (40 лет)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, Лист № 29, кадр 00211">📄 Федосья (1897)</a>
+              </div>
+            </div>
+            <div class="person-card" data-id="siblings_km">
+              <div class="person-name">Братья и сёстры Константина (6 чел.) + дяди</div>
+              <div class="person-meta">Прокопий (15) • Анна (14) • Софья (13) • Архип (9) • Елисавета (5) • Елена (1) • Дяди: Пётр (~1859) и Михаил-мл. (~1866)</div>
+              <span class="badge b-doc">Сканы 1870/76 и 1897</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Все 7 детей Михаила Степанова и Федосьи Васильевой" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, Лист № 29, кадр 00211">📄 Скан 1897</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 4 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение IV — Прапрадед и прапрабабушка</span>
+            <span>1882 – 1937</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="konstantin">
+              <div class="person-name">Константин Михайлович Кугаевский</div>
+              <div class="person-meta">02.10.1882, д. Берёзовка — 14.10.1937, г. Тобольск • колхозник, неграмотный, из крестьян-середняков</div>
+              <span class="badge b-doc">Письмо РУФСБ № 126/К-1787</span>
+              <span class="badge b-doc">Скан 1897 г.</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/fsb_r2032_p1.jpg" data-lb-title="Письмо РУФСБ по Тюменской области от 09.11.2026 № 126/К-1787 (стр. 1)" data-lb-sub="Анкета арестованного и состав семьи Константина Михайловича Кугаевского (дело № Р-2032)">📜 ФСБ стр. 1</a>
+                <a class="doc-chip" href="docs/fsb_r2032_p2.jpg" data-lb-title="Письмо РУФСБ по Тюменской области № 126/К-1787 (стр. 2)" data-lb-sub="Арест 12.09.1937, приговор 10.10.1937, расстрел 14.10.1937, реабилитация 30.12.1956">📜 ФСБ стр. 2</a>
+                <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Константин Михайлович в детстве — Перепись 1897 г. (строка № 4)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, Лист № 29, кадр 00211">📄 Скан 1897</a>
+              </div>
+            </div>
+            <div class="person-card" data-id="anisia">
+              <div class="person-name">Анисия (Анисья) […] Кугаевская</div>
+              <div class="person-meta">род. ~1889–1890 (47 лет в 1937 г.), колхозница • д. Берёзовка</div>
+              <span class="badge b-doc">Письмо РУФСБ</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/fsb_r2032_p1.jpg" data-lb-title="Упоминание жены Анисии (47 лет) в анкете НКВД 1937 г." data-lb-sub="Официальный ответ РУФСБ России по Тюменской области от 09.11.2026 № 126/К-1787 (стр. 1)">📜 Письмо ФСБ (стр. 1)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 3 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение III — Прадед, прабабушка и братья/сёстры прадеда</span>
+            <span>~1908–1950-е</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="fedor_k">
+              <div class="person-name">Фёдор Константинович Кугаевский</div>
+              <div class="person-meta">Сельский учитель в ХМАО (Ханты-Мансийск, д. Елизарово), сочинял стихи • ⚠️ ключевая связка к Константину (нет в анкете НКВД 1937 г.) — подтвердить через ЗАГС / Госархив Югры!</div>
+              <span class="badge b-doc">Биограф. источники о В.Ф.</span>
+              <span class="badge b-fam">Прямой прадед</span>
+              <span class="badge b-hyp">Проверить связку с 1882 г.</span>
+              <div class="doc-links">
+                <a class="doc-chip ext" href="https://okrlib.ru/" target="_blank" rel="noopener">🔗 okrlib.ru</a>
+                <a class="doc-chip ext" href="https://gahmao.ru/" target="_blank" rel="noopener">🔗 Госархив Югры (запрос)</a>
+              </div>
+            </div>
+            <div class="person-card" data-id="mother_v">
+              <div class="person-name">[…] Николаевна (урожд. Нартымова?)</div>
+              <div class="person-meta">Вероятная старшая сестра С. Н. Нартымова (1924–1991, с. Елизарово)</div>
+              <span class="badge b-hyp">Сильная гипотеза (ЗАГС)</span>
+            </div>
+            <div class="person-card" data-id="siblings_fk">
+              <div class="person-name">Сёстры и братья прадеда</div>
+              <div class="person-meta">Мария (~1916–1917) • Пелагея (~1924–1925) • Андрей (~1925–1926) • Николай (~1930–1931)</div>
+              <span class="badge b-doc">Письмо РУФСБ № 126/К-1787</span>
+              <div class="doc-links">
+                <a class="doc-chip" href="docs/fsb_r2032_p1.jpg" data-lb-title="Состав семьи Константина Михайловича на сентябрь 1937 г." data-lb-sub="Письмо РУФСБ от 09.11.2026 № 126/К-1787: Мария (20), Пелагея (12), Андрей (11), Николай (6)">📜 Письмо ФСБ (стр. 1)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 2 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение II — Дед, бабушка и двоюродный прадед</span>
+            <span>1945 — н.в.</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="valery">
+              <div class="person-name">Валерий Фёдорович Кугаевский</div>
+              <div class="person-meta">род. 26.01.1945, г. Ханты-Мансийск • поэт, связист, Почётный гражданин Октябрьского р-на</div>
+              <span class="badge b-doc">okrlib.ru / ugra-news.ru</span>
+              <div class="doc-links">
+                <a class="doc-chip ext" href="https://okrlib.ru/" target="_blank" rel="noopener">🔗 okrlib.ru</a>
+                <a class="doc-chip ext" href="https://ugra-news.ru/" target="_blank" rel="noopener">🔗 ugra-news.ru</a>
+              </div>
+            </div>
+            <div class="person-card" data-id="lyubov">
+              <div class="person-name">Любовь Кугаевская</div>
+              <div class="person-meta">Бабушка • радистка и телефонистка Октябрьского узла связи</div>
+              <span class="badge b-doc">okrlib.ru</span>
+            </div>
+            <div class="person-card" data-id="nartymov">
+              <div class="person-name">Дядя деда: Сергей Николаевич Нартымов</div>
+              <div class="person-meta">01.01.1924, с. Елизарово — 20.10.1991 • редактор газеты, основатель архива</div>
+              <span class="badge b-doc">oktregion.ru / oktlib.ru</span>
+              <div class="doc-links">
+                <a class="doc-chip ext" href="https://oktregion.ru/" target="_blank" rel="noopener">🔗 oktregion.ru</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 1 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение I — Дети Валерия Фёдоровича и Любови Кугаевских</span>
+            <span>Современность</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="fedor_v">
+              <div class="person-name">Фёдор Валерьевич &amp; Антонина Юрьевна Кугаевские</div>
+              <div class="person-meta">Родители Матвея, Алексея и Никиты • сын Валерия Фёдоровича и Любови и супруга</div>
+              <span class="badge b-fam">Семейные сведения</span>
+              <span class="badge b-doc">Упомянут в okrlib.ru</span>
+            </div>
+            <div class="person-card" data-id="svetlana_v">
+              <div class="person-name">Светлана Валерьевна &amp; Сергей Патрактиновы</div>
+              <div class="person-meta">Дочь Валерия Фёдоровича (ур. Кугаевская) и супруг • дети: Валерий Патрактинов, Людмила Богданова</div>
+              <span class="badge b-fam">Семейные сведения</span>
+            </div>
+            <div class="person-card" data-id="nadezhda_v">
+              <div class="person-name">Надежда Валерьевна &amp; Андрей Сухановы</div>
+              <div class="person-meta">Дочь Валерия Фёдоровича (ур. Кугаевская) и супруг • сыновья: Анатолий Суханов, Александр Суханов</div>
+              <span class="badge b-fam">Семейные сведения</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector">▼</div>
+
+        <!-- Gen 0 -->
+        <div class="gen-row">
+          <div class="gen-header">
+            <span>Поколение 0 — Внуки Валерия Фёдоровича (7 человек!)</span>
+            <span>Современность</span>
+          </div>
+          <div class="cards-row">
+            <div class="person-card direct" data-id="matvey">
+              <div class="person-name">Матвей, Алексей и Никита Кугаевские</div>
+              <div class="person-meta">Сыновья Фёдора Валерьевича • Матвей — инициатор исследования и прямой тёзка пра(4)деда Матвея Еремеева!</div>
+              <span class="badge b-fam">Ветка Фёдора Валерьевича</span>
+            </div>
+            <div class="person-card" data-id="patraktinovy">
+              <div class="person-name">Валерий Патрактинов & Людмила Богданова</div>
+              <div class="person-meta">Дети Светланы Валерьевны Патрактиновой (ур. Кугаевской)</div>
+              <span class="badge b-fam">Ветка Светланы Валерьевны</span>
+            </div>
+            <div class="person-card" data-id="sukhanovy">
+              <div class="person-name">Анатолий Суханов & Александр Суханов</div>
+              <div class="person-meta">Сыновья Надежды Валерьевны Сухановой (ур. Кугаевской)</div>
+              <span class="badge b-fam">Ветка Надежды Валерьевны</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ARCHIVE GALLERY -->
+    <section id="archive" class="panel">
+      <div class="archive-section">
+        <h2>1. Официальный ответ РУФСБ России по Тюменской области (Дело № Р-2032)</h2>
+        <p class="archive-desc">Письмо от <strong>09.11.2026 № 126/К-1787</strong>: анкета арестованного <strong>Константина Михайловича Кугаевского</strong> (02.10.1882 – 14.10.1937), состав его семьи в д. Берёзовка, обстоятельства ареста, приговора и реабилитации (30.12.1956). Нажмите на лист для просмотра с зумом.</p>
+        <div class="doc-grid">
+          <a class="doc-card" href="docs/fsb_r2032_p1.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — Страница 1" data-lb-sub="Анкета арестованного К. М. Кугаевского (02.10.1882, д. Берёзовка) и состав семьи на сентябрь 1937 г.">
+            <img class="doc-thumb" src="docs/fsb_r2032_p1.jpg" alt="Письмо РУФСБ стр. 1" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">Письмо РУФСБ — стр. 1</div>
+              <div class="doc-card-sub">Анкета Константина Михайловича (1882), жена Анисия (47), дети Мария, Пелагея, Андрей, Николай</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/fsb_r2032_p2.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — Страница 2" data-lb-sub="Арест 12.09.1937, постановление тройки УНКВД 10.10.1937, расстрел 14.10.1937 в Тобольске, реабилитация 30.12.1956">
+            <img class="doc-thumb" src="docs/fsb_r2032_p2.jpg" alt="Письмо РУФСБ стр. 2" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">Письмо РУФСБ — стр. 2</div>
+              <div class="doc-card-sub">Хронология дела Р-2032 (1937) и реабилитация Президиумом Тюменского облсуда (1956)</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/fsb_r2032_p3.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — Страница 3" data-lb-sub="Порядок ознакомления родственников с полным делом № Р-2032 в Тюмени (ул. Советская, д. 40)">
+            <img class="doc-thumb" src="docs/fsb_r2032_p3.jpg" alt="Письмо РУФСБ стр. 3" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">Письмо РУФСБ — стр. 3</div>
+              <div class="doc-card-sub">Контакты и порядок личного ознакомления с материалами дела Р-2032</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="archive-section">
+        <h2>2. Первая всеобщая перепись населения Российской империи 1897 года</h2>
+        <p class="archive-desc">Подлинные локальные сканы: <strong>ГБУТО «Государственный архив в г. Тобольске», Ф. И-417, оп. 2, д. 4076</strong> (FamilySearch DGS <code>007586843</code>) — Тобольский уезд, Байкаловская волость, <strong>Выселок Березянский (д. Берёзовка)</strong>.</p>
+        <div class="doc-grid">
+          <a class="doc-card" href="scans/007586843_00210.jpg" data-lb-title="Перепись 1897 г. — Лист № 29 (Титул двора Михаила Степанова Кугаевского)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00210 • Собственный двор, 1 деревянный дом крытый деревом, 4 м. / 5 ж.">
+            <img class="doc-thumb" src="scans/007586843_00210.jpg" alt="Титул Листа 29" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">⭐ Лист № 29 — Наш двор (титул)</div>
+              <div class="doc-card-sub">Хозяин двора Михаил Степанов Кугаевский, деревянная изба, 9 жителей</div>
+            </div>
+          </a>
+          <a class="doc-card" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Лист № 29 (Поимённый список нашей прямой семьи)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00211 • Михаил Степанов, Федосья Васильева, Прокопий, Константин, Архип, Анна, Софья, Елисавета, Елена">
+            <img class="doc-thumb" src="scans/007586843_00211.jpg" alt="Таблица Листа 29" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">⭐ Лист № 29 — Наша прямая семья</div>
+              <div class="doc-card-sub">Михаил Степанов, Федосья Васильева и их 7 детей, включая Константина!</div>
+            </div>
+          </a>
+          <a class="doc-card" href="scans/007586843_00155.jpg" data-lb-title="Перепись 1897 г. — Лист № 2: Пра(3)дед Степан Матвеев (71) и Анна Андреева (74)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00155 • С родителями живёт младший брат-тёзка нашего Михаила — Михаил Степанов (28)">
+            <img class="doc-thumb" src="scans/007586843_00155.jpg" alt="Лист 2 Степан Матвеев" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">⭐ Лист № 2 — Родители Михаила!</div>
+              <div class="doc-card-sub">Степан Матвеев (71) и Анна Андреева (74) + младший сын-тёзка Михаил (28)</div>
+            </div>
+          </a>
+          <a class="doc-card" href="scans/007586843_00213.jpg" data-lb-title="Перепись 1897 г. — Лист № 30: Родной брат Пётр Степанов Кугаевский (40)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00213 • Сосед справа от нашего прапрапрадеда Михаила Степанова">
+            <img class="doc-thumb" src="scans/007586843_00213.jpg" alt="Лист 30 Пётр Степанов" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">Лист № 30 — Брат Пётр Степанов (40)</div>
+              <div class="doc-card-sub">Родной брат Михаила (11 лет в 1870 г., 17 в 1876 г.), соседний двор!</div>
+            </div>
+          </a>
+          <a class="doc-card" href="scans/007586843_00209.jpg" data-lb-title="Перепись 1897 г. — Лист № 28: Двоюродный дед Семён Еремеев (81, род. ~1816)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00209 • Родной брат Матвея Еремеева, сын Еремея Данилова (~1788)">
+            <img class="doc-thumb" src="scans/007586843_00209.jpg" alt="Лист 28 Семён Еремеев" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">Лист № 28 — Семён Еремеев (81)</div>
+              <div class="doc-card-sub">Родной брат нашего Матвея Еремеева! Старейшина рода в 1897 г.</div>
+            </div>
+          </a>
+          <a class="doc-card" href="scans/007586843_00163.jpg" data-lb-title="Перепись 1897 г. — Лист № 6: Семён (43) и Дмитрий (55) Степановы" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00163 • Сыновья Степана Еремеева (двоюродные братья Степана Матвеева)">
+            <img class="doc-thumb" src="scans/007586843_00163.jpg" alt="Лист 6 Семён и Дмитрий" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">Лист № 6 — Семён и Дмитрий Степановы</div>
+              <div class="doc-card-sub">Ветка Степана Еремеева; пример крестьянского округления возраста (51 → 55)</div>
+            </div>
+          </a>
+          <a class="doc-card" href="scans/007586843_00201.jpg" data-lb-title="Перепись 1897 г. — Лист № 25: Николай Леонтьев (64), Абросим (31), Даниил (1 г.)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00201 • Ветка Леонтия Еремеева; Данил Абросимович в возрасте 1 года (репрессирован в 1937 г.)">
+            <img class="doc-thumb" src="scans/007586843_00201.jpg" alt="Лист 25 Данил Абросимович" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">Лист № 25 — Ветка Леонтия Еремеева</div>
+              <div class="doc-card-sub">Двоюродная родня: годовалый Данил Абросимович (репрессирован в 1937 г.)</div>
+            </div>
+          </a>
+          <a class="doc-card" href="scans/007586843_00219.jpg" data-lb-title="Перепись 1897 г. — Лист № 33 (Отдельный учёт ссыльных выселка)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00219 • Доказательство, что ссыльные отмечены отдельно, а все Кугаевские — коренные">
+            <img class="doc-thumb" src="scans/007586843_00219.jpg" alt="Лист 33 ссыльные" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">Лист № 33 — Ссыльные выселка</div>
+              <div class="doc-card-sub">Все ссыльные помечены «крест. из ссыльн.», а все Кугаевские — «крест. из госуд.»</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/paleography_age_1897.png" data-lb-title="Палеографическая проверка почерка: возраст Михаила Степанова" data-lb-sub="Сравнение почерка переписчика на 6 листах д. 4076 (реальный возраст 46–47 округлён до 55)">
+            <img class="doc-thumb" src="docs/paleography_age_1897.png" alt="Сверка почерка" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">🔍 Сверка почерка 1897 г.</div>
+              <div class="doc-card-sub">Сравнение цифры «55» на 6 листах дела 4076</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="archive-section">
+        <h2>3. Исповедная ведомость 1791 года — XVIII век (локальные оригиналы!)</h2>
+        <p class="archive-desc">Подлинные полноразмерные сканы (папка <code>docs/</code>): <strong>ГАТ, Ф. И-156, оп. 20, д. 44/46</strong> (<code>DGS 007577884</code>) — <em>«№ 16 Роспись Липоярскаго Села за 1791 годъ»</em>, Байкалова волость, <strong>Деревня Байкалова (46 дворов)</strong> — 100% стыковка с 1763 и 1710 гг.!</p>
+        <div class="doc-grid">
+          <a class="doc-card" href="docs/007577884_00846.jpg" data-lb-title="1791 г. — Обложка: «№ 16 Роспись Липоярскаго Села за 1791 годъ»" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, DGS 007577884, кадр 846">
+            <img class="doc-thumb" src="docs/007577884_00846.jpg" alt="Обложка 1791" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">1791 г. — Обложка прихода (к. 846)</div>
+              <div class="doc-card-sub">«№ 16 Роспись Липоярскаго Села за 1791 годъ»</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007577884_00847.jpg" data-lb-title="1791 г. — Заголовок: «Байкаловой волости въ Липоярскомъ приходѣ»" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 847">
+            <img class="doc-thumb" src="docs/007577884_00847.jpg" alt="Заголовок 1791" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">1791 г. — Титул волости (к. 847)</div>
+              <div class="doc-card-sub">«Байкаловой волости въ Липоярскомъ приходѣ»</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007577884_00859.jpg" data-lb-title="1791 г. — Начало д. Байкаловой (46 дворов) и сестра Ульяна Назарова (36)" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 859 • Двор № 1: Алексей Бронников и жена Ульяна Назарова (36)">
+            <img class="doc-thumb" src="docs/007577884_00859.jpg" alt="Деревня Байкалова 1791" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">1791 г. — Начало д. Байкаловой (к. 859)</div>
+              <div class="doc-card-sub">46 дворов; на Дворе № 1 — родная сестра Парфёна Ульяна Назарова (36 лет)</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007577884_00864.jpg" data-lb-title="1791 г. — Двор № 35: Парфён Назаров (46), Настасья Игнатьева (56), Данил (24), Анна Фёдорова (24), Еремей (2)!" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 864 • Рядом: казаки Кугаевы (Двор 34) и Михей Калинин (Двор 37)">
+            <img class="doc-thumb" src="docs/007577884_00864.jpg" alt="Двор 35 Парфён Назаров 1791" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">⭐ 1791 г. — Наш Двор № 35 (к. 864)</div>
+              <div class="doc-card-sub">Парфён Назаров (46), Настасья (56), Данил (24), Анна Фёдорова (24), 2-летний Еремей!</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007577884_00865.jpg" data-lb-title="1791 г. — Двор № 45: родной брат Кирилл Назаров (33) с семьёй" data-lb-sub="ГАТ Ф. И-156, оп. 20, д. 44/46, кадр 865 • Жена Татияна Иванова (34), дети Елизар (10), Лука (7), Евдокия (3)">
+            <img class="doc-thumb" src="docs/007577884_00865.jpg" alt="Двор 45 Кирилл Назаров 1791" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">1791 г. — Брат Кирилл Назаров (к. 865)</div>
+              <div class="doc-card-sub">Двор № 45: родной младший брат Парфёна (4 года в 1763 → 33 в 1791!)</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="archive-section">
+        <h2>4. Ревизские сказки 1850 и 1858 гг. и Исповедные ведомости 1870–1876 гг. (локальные оригиналы!)</h2>
+        <p class="archive-desc">Подлинные сканы Тобольского архива в полном разрешении (папка <code>docs/</code>) — прямая линия от <strong>Данилы Парфёнова (~1766–1849)</strong> до <strong>Михаила Степанова (1850)</strong> и основания выселка Березянского. Нажимайте на любой лист для зума!</p>
+        <div class="doc-grid">
+          <a class="doc-card" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия, 12 декабря 1850 г. — Семья № 64: Данило Парфёнов (~1766–1849), Еремей (62), Степан Матвеев (22), Михайло (½ г.)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, DGS 007577705, кадр 347 • д. Байкалова">
+            <img class="doc-thumb" src="docs/007577705_00347.jpg" alt="Ревизия 1850 кадр 347" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">⭐ 1850 г. — Семья № 64 (к. 347)</div>
+              <div class="doc-card-sub">Данило Парфёнов (68 в 1834, ум. 1849), Еремей (62), Степан Матвеев (22), новорожд. Михайло (½ г.)!</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007577705_00348.jpg" data-lb-title="9-я ревизия 1850 г. — Продолжение семьи № 64: 5 дядей Степана Матвеева" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, DGS 007577705, кадр 348 • Семён, Яков (ум. 1840), Леонтий, Иван (рекрут 1836), Степан Еремеевы">
+            <img class="doc-thumb" src="docs/007577705_00348.jpg" alt="Ревизия 1850 кадр 348" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">1850 г. — Сыновья Еремея (к. 348)</div>
+              <div class="doc-card-sub">Семён, Яков, Леонтий, Иван и Степан Еремеевы с жёнами и детьми</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007577788_00797.jpg" data-lb-title="10-я ревизия, 22 июня 1858 г. — Семья № 64/56: Еремей (ум. 1853), Степан Матвеев (29½), Михайло (8)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 802, DGS 007577788, кадр 797 • д. Байкалова">
+            <img class="doc-thumb" src="docs/007577788_00797.jpg" alt="Ревизия 1858 кадр 797" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">⭐ 1858 г. — Семья № 64/56 (к. 797)</div>
+              <div class="doc-card-sub">Еремей умер в 1853 г., Степан Матвеев (29½), Анна Андреева (29), Михайло (8 лет)</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007577788_00798.jpg" data-lb-title="10-я ревизия 1858 г. — Продолжение семьи № 64/56 (Леонтий и Степан Еремеевы)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 802, DGS 007577788, кадр 798 • д. Байкалова">
+            <img class="doc-thumb" src="docs/007577788_00798.jpg" alt="Ревизия 1858 кадр 798" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">1858 г. — Продолжение (к. 798)</div>
+              <div class="doc-card-sub">Семьи Леонтия и Степана Еремеевых (отцы Дмитрия, Семёна и Николая с переписи 1897 г.)</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007577786_00564.jpg" data-lb-title="10-я ревизия 1858 г. — Поселенцы (ссыльные) д. Байкаловой: 0 Кугаевских!" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 794, DGS 007577786, кадр 564 • Всего 5 ссыльных мужчин — ни одного Кугаевского">
+            <img class="doc-thumb" src="docs/007577786_00564.jpg" alt="Ссыльные 1858 кадр 564" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">1858 г. — Ссыльные Байкаловой</div>
+              <div class="doc-card-sub">Всего 5 поселенцев, ни одного Кугаевского — железный аргумент против ссылки XIX в.</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007583472_00952.jpg" data-lb-title="Исповедная ведомость 1870/71 г. — Двор № 251: Стефан Матвеев (42), Михаил (21), Пётр (11), «Михаилъ же» (5)" data-lb-sub="ГАТ Ф. И-130, оп. 1, д. 18, DGS 007583472, кадр 952 • Покровская ц. с. Булашевского, д. Байкалова">
+            <img class="doc-thumb" src="docs/007583472_00952.jpg" alt="Исповедная 1870 кадр 952" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">⭐ 1870/71 г. — Два брата Михаила!</div>
+              <div class="doc-card-sub">Ключ к разгадке 1897 г.: Михаил (21), Пётр (11), «Михаилъ же» (5) и Анисия (15)</div>
+            </div>
+          </a>
+          <a class="doc-card" href="docs/007583472_00743.jpg" data-lb-title="Исповедная ведомость 1876 г. — «Деревни Березовой Выселокъ»: Михаил (27) и 1-я жена Марфа Михайлова (23)" data-lb-sub="ГАТ Ф. И-130, оп. 1, д. 18, DGS 007583472, кадр 743 • Покровская ц. с. Булашевского">
+            <img class="doc-thumb" src="docs/007583472_00743.jpg" alt="Исповедная 1876 кадр 743" loading="lazy" />
+            <div class="doc-card-body">
+              <div class="doc-card-title">⭐ 1876 г. — Выселок Берёзовый!</div>
+              <div class="doc-card-sub">Первое упоминание нового выселка и 1-й жены Михаила — Марфы Михайловой (23)</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="archive-section">
+        <h2>5. Первоисточники XVII–XVIII веков (тексты грамот, выписки РГАДА и проверка цепочки)</h2>
+        <p class="archive-desc">Документы до 1791 г. хранятся в <strong>РГАДА (Москва)</strong>. Оригинальные сканы на портале Росархива <a href="https://online.archives.ru/" target="_blank" rel="noopener">online.archives.ru</a> открываются в платном удалённом читальном зале (~90–350 ₽), а <strong>тексты выписок ниже</strong> взяты из академических публикаций (Г. Ф. Миллер) и расшифровок историков-генеалогов (ВГД, проект «Перепись 1710 г.») — и перепроверены стыковкой возрастов с нашими подлинными сканами 1791 г.!</p>
+
+        <div class="doc-links">
+          <a class="doc-chip ext" href="https://forum.vgd.ru/post/8145/178841/p5475004.htm#pp5475004" target="_blank" rel="noopener">📜 1620 г. — Грамота царя о Яне Куче/Куге (ВГД / Миллер № 147)</a>
+          <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 1623 / 1681 / 1710 / 1763 гг. — ВГД № 178841 «Кугаевские/Самойловы»</a>
+          <a class="doc-chip ext" href="https://forum.vgd.ru/6043/171801/" target="_blank" rel="noopener">🔗 1710 г. — ВГД № 171801 «Переписная книга 1710 г.»</a>
+          <a class="doc-chip ext" href="http://census1710.narod.ru/perepis/214_1_1320.htm" target="_blank" rel="noopener">📜 1710 г. — Проект «Перепись 1710 г.» (РГАДА Ф. 214 оп. 1 д. 1320)</a>
+          <a class="doc-chip ext" href="https://online.archives.ru/" target="_blank" rel="noopener">🏛️ ГИС УИАД (online.archives.ru) — платный просмотр оригиналов РГАДА</a>
+        </div>
+
+        <div class="rgada-grid">
+          <div class="rgada-card charter-card">
+            <div class="rgada-head">
+              <span class="rgada-title">1. Царская грамота от 3 июня 1620 г. — литвин Ян Куга (Ян Куча)</span>
+              <span class="rgada-cipher">Г. Ф. Миллер «История Сибири», т. II, № 147 • ААН ф. 21 оп. 4 № 11</span>
+            </div>
+            <div class="rgada-proof">
+              <strong>🔗 Что даёт для нашей истории:</strong> документальный факт службы в Тобольске знатного выходца из Речи Посполитой <strong>Яна Куги/Кучи</strong> (оклад 12 руб., участник походов 1612–1619 гг. и 24-недельного посольства к тайше Хара-Хуле), жившего в Дозорной книге 1623 г. рядом с братьями Кугаевскими. <em>Честный статус:</em> прямая родственная связь с нашей ветвью — рабочая гипотеза к проверке в Томе II (ранние окладные книги Ф. 214 + Y-ДНК).
+            </div>
+            <details class="charter-details">
+              <summary>📖 Развернуть полный дословный текст царской грамоты № 147 (3 июня 1620 г.)</summary>
+              <div class="rgada-quote">
+                <strong>№ 147. 1620 г. июня 3. — Грамота в Тобольск воеводе боярину Матвею Годунову о жалованье литвина Яна Кучи.</strong><br /><br />
+                «От царя и великого князя Михаила Федоровича всеа Русии в Сибирь, в Тобольский город, боярину нашему и воеводе Матвею Михайловичу Годунову, да князю Ивану Федоровичу Волконскому да дьяку нашему Ивану Шеныреву. Бил нам челом сибирский Тобольского города литвин <strong>Ян Куча</strong> а сказал: в прошлом де во 121-м году [1612/13] посылан он был из Тобольска с ротмистром с Барташем Стануславовым, проведав соляного озера вверх по Иртышу, за Тарской город, и соляное де озеро проведав и соли в Тоболеск привезли; да в прошлом де в 122-м году [1613/14] посылан он из Тобольска ж на нашу годовую службу в Томской город, из Томского де города посылан был на багасарских и киргисских людей, и нам служил, с багасарскими и с киргисскими людьми бился; да в прошлом де во 126-м году [1617/18] посылан он был из Тобольска же с стряпчим с Алексеем Вельяминовым Воронцовым в степь и на Ишима царевича и на колмацких тайшей, и божьею де милостью и нашим счастьем наши служилые люди в степи царевича Ишима и колмацких тайшей и их улусных людей громили, и многих побили, и живых в полон поймали, и он де Куча нам в деле служил, с колмацкими людьми дрался и убил мужика; да в прошлом де во 127-м году [1618/19] посылан он был из Тобольска ж в степь к Каракуле тайше, и ему говорил, чтоб он был под нашею царскою высокою рукой, и Каракула де тайша под нашею царскою рукою хотел быть, и Каракулины люди с ним Яном в Тоболеск приезжали, а ходил де он к Каракуле тайше больше 24-х недель, <strong>голод и нужу всякую терпел, и душу свою осквернил, всякую нечистоту ел</strong>; и за те де он службы нашим жалованьем не пожалован ничем; а нашего де ему денежного и хлебного жалованья годового денег 9 рублев с четью, хлеба 6 четей с осьминою, ржи четверть, круп толокна на то ж; и нам бы ево пожаловать, велеть ево за те службы нашим денежным и хлебным жалованьем поверстать на выморочное тобольского же литвина на Семейкина место Слонского… И будет так, как нам тобольский литвин Ян Куча бил челом… велели ему давать Семейкин оклад Слонского, денег по 12 рублев, хлеба по 7 четвертей с осьминою, ржи по чети с осьминою круп, толокна на тож, и в окладные книги велели ево справить. Писан на Москве лета 7128-го июня в 3 день.»
+              </div>
+            </details>
+          </div>
+
+          <div class="rgada-card">
+            <div class="rgada-head">
+              <span class="rgada-title">2. Дозорная книга Тобольского уезда (1623 г.)</span>
+              <span class="rgada-cipher">РГАДА • Тобольский уезд, 1623 г.</span>
+            </div>
+            <div class="rgada-quote">
+              «Во дворе оброчный крестьянин <strong>Васька Савельев Кугаевской</strong>. У нево братьи <strong>Поспелко [крестильное имя — Андрей]</strong>, Тренько, Десятка… пашни паханые добрые земли 26 чети, да перелогу 20 четей, сена косит 500 копен…»
+            </div>
+            <div class="rgada-proof">
+              <strong>🔗 Что подтверждает в цепочке (Поколения 1 → 2):</strong> фиксирует отца братьев <strong>Савелия Самойлова (~1570-е)</strong>, первое документальное появление фамилии <strong>Кугаевской</strong> и нашего прямого предка <strong>Поспелко / Андрея Савельева (~1600)</strong> — родного брата основателя Кугаево Василия.
+            </div>
+            <div class="rgada-src">Источник текста: опубликованная выписка из Дозорной книги 1623 г. (ВГД № 178841).</div>
+          </div>
+
+          <div class="rgada-card">
+            <div class="rgada-head">
+              <span class="rgada-title">3. Писцовая книга Льва Поскочина (1681–1683 гг.)</span>
+              <span class="rgada-cipher">РГАДА Ф. 214 оп. 5 д. 261</span>
+            </div>
+            <div class="rgada-quote">
+              Деревня Байкалова (Бронникова тож) на речке Салаирке:<br />
+              «Во дворе <strong>Ларка Андреив сын Поспелов</strong>. Сказал: родился де он в той же Бронникове деревне. У него сын <strong>Максимко 23 лет</strong>…»
+            </div>
+            <div class="rgada-proof">
+              <strong>🔗 Что подтверждает в цепочке (Поколения 2 → 3 → 4):</strong> намертво связывает <strong>Андрея (Поспелко) Савельева</strong> с его сыном <strong>Ларионом («Ларкой») Андреевым Поспеловым (~1630)</strong> в д. Байкаловой и его сыном <strong>Максимом (23 года в ~1683 г.)</strong>! Именно по этому делу <code>Ф. 214 оп. 5 д. 261</code> открывается карточка на <code>online.archives.ru</code>.
+            </div>
+            <div class="rgada-src">Источник текста: архивная выписка ВГД № 178841 из РГАДА Ф. 214 оп. 5 д. 261.</div>
+          </div>
+
+          <div class="rgada-card">
+            <div class="rgada-head">
+              <span class="rgada-title">4. Перепись С. У. Ремезова (1710 г.)</span>
+              <span class="rgada-cipher">РГАДА Ф. 214 оп. 1 д. 1320</span>
+            </div>
+            <div class="rgada-quote">
+              Деревня Байкалова (Бронникова тож):<br />
+              «Оброчный крестьянин <strong>Максим Ларионов Кугаевской — 50 лет</strong>, у него жена <strong>Арина — 50 лет</strong>; дети: <strong>Парфён — 15 лет</strong>, <strong>Калина — 1 год</strong>; дочери Татьяна — 19, Авдотья — 10, Авдотья — 7 лет…»
+            </div>
+            <div class="rgada-proof">
+              <strong>🔗 Что подтверждает в цепочке (Поколения 3 → 4 → 5):</strong> через 27 лет после Поскочина <strong>Максим Ларионов</strong> в той же самой д. Байкаловой записан с возрастом <strong>50 лет</strong> (<code>23 + 27 = 50</code>!) и уже окончательно под фамилией <strong>Кугаевской</strong>! Его сыновья Парфён (15) и Калина (1) переходят прямо в ревизию 1763 г.
+            </div>
+            <div class="rgada-src">Источник текста: проект <code>census1710.narod.ru</code> и ВГД № 171801 / № 178841.</div>
+          </div>
+
+          <div class="rgada-card">
+            <div class="rgada-head">
+              <span class="rgada-title">5. 3-я ревизская сказка (1763 г.)</span>
+              <span class="rgada-cipher">РГАДА Ф. 350 оп. 2 д. 3578</span>
+            </div>
+            <div class="rgada-quote">
+              Деревня Байкалова:<br />
+              «Написанный в прежнюю перепись <strong>Парфен Максимов Кугаевских</strong> — <em>умер в 1751 году</em>. Его дети: <strong>Назар Парфёнов (35 лет)</strong>, жена <strong>Васса Никитина</strong> (из д. Луговой), дети: <strong>Парфён (17)</strong>, <strong>Кирило (4)</strong>, <strong>Ульяна (9)</strong>, Афанасий (6), Степанида (15); брат Михайло (10) — <em>взят в рекруты в 1758 г.</em> [Семилетняя война!]. Брат Парфёна <strong>Калина Максимов</strong> — ум. в 1761 г.»
+            </div>
+            <div class="rgada-proof">
+              <strong>🔗 Главная стыковка с НАШИМ фотосканом 1791 г. (Поколения 5 → 6 → 7):</strong> спустя 28 лет в нашем подлинном скане Тобольского архива <strong>1791 г.</strong> в той же Байкаловой живут <strong>все трое детей Назара</strong>: <strong>Парфён Назаров</strong> (17 → <strong>46 лет</strong>, Двор № 35, к. 864), <strong>Кирилл Назаров</strong> (4 → <strong>33 года</strong>, Двор № 45, к. 865) и <strong>Ульяна Назарова</strong> (9 → <strong>36 лет</strong>, Двор № 1, к. 859), а через один дом на Дворе № 37 — сын Калины, <strong>Михей Калинин (52)</strong>! Тройное совпадение имён, отчеств, возрастов и деревни практически исключает ошибку.
+            </div>
+            <div class="rgada-src">Источник текста: выписка ВГД № 178841 из РГАДА Ф. 350 оп. 2 д. 3578, перепроверенная по нашим сканам 1791 г.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-section">
+        <h2>6. Онлайн-архивы, каталоги FamilySearch, базы данных и семейная книга (A4)</h2>
+        <p class="archive-desc">Ссылки на онлайн-каталоги, базы данных и готовую книгу для цветной печати:</p>
+        <div class="doc-links">
+          <a class="doc-chip" href="gift_booklet.html">🎁 Открыть семейную родословную книгу (12 стр. A4 / PDF)</a>
+          <a class="doc-chip ext" href="https://www.familysearch.org/en/search/catalog/koha:1696392" target="_blank" rel="noopener">🏛️ FamilySearch — Исповедные 1791 г. (DGS 007577884)</a>
+          <a class="doc-chip ext" href="https://www.familysearch.org/en/search/catalog/koha:1435185" target="_blank" rel="noopener">🏛️ FamilySearch — Ревизии 1782–1858 (Ф. И-154 оп. 8)</a>
+          <a class="doc-chip ext" href="https://www.familysearch.org/en/search/catalog/koha:1692945" target="_blank" rel="noopener">🏛️ FamilySearch — Исповедные Булашево 1802–1876 (Ф. И-130)</a>
+          <a class="doc-chip ext" href="https://www.familysearch.org/en/search/catalog/koha:720262" target="_blank" rel="noopener">🏛️ FamilySearch — Метрики с. Липово 1807–1870 (DGS 007578077)</a>
+          <a class="doc-chip ext" href="https://www.familysearch.org/en/search/catalog/koha:828561" target="_blank" rel="noopener">🏛️ FamilySearch — Перепись 1897 (Ф. И-417 оп. 2)</a>
+          <a class="doc-chip ext" href="https://pamyat-naroda.ru/heroes/" target="_blank" rel="noopener">🎖️ «Память народа» (43 бойца Кугаевских д. Берёзовка)</a>
+          <a class="doc-chip ext" href="https://ru.openlist.wiki/" target="_blank" rel="noopener">🕯️ «Открытый список» (1937 г.)</a>
+          <a class="doc-chip ext" href="https://yandex.ru/archive" target="_blank" rel="noopener">🔎 «Яндекс Архив» (ИАОО 1910 г.)</a>
+          <a class="doc-chip ext" href="https://www.moypolk.ru/" target="_blank" rel="noopener">⭐ «Бессмертный полк»</a>
+          <a class="doc-chip ext" href="https://familio.org/" target="_blank" rel="noopener">🗺️ Familio (с. Байкалово 1600–1838)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RELATIVES TABLE -->
+    <section id="relatives" class="panel">
+      <p class="sans" style="color: var(--muted); margin-top: 0;">
+        Подтверждённая картина большой семьи <strong>Данилы Парфёнова → Еремея Данилова → Степана Матвеева Кугаевских</strong> по 4 архивным срезам (1850, 1858, 1870/76, 1897 гг.):
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>ФИО / Ветвь</th>
+            <th>Годы / Возраст</th>
+            <th>Населённый пункт</th>
+            <th>Документ</th>
+            <th>Родство к нашей прямой линии</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Данило Парфёнов Кугаевский</strong></td>
+            <td>~1766 – 1849 (68 в 1834)</td>
+            <td>д. Байкалова</td>
+            <td><a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — Данило Парфёнов Кугаевский (~1766–1849)" data-lb-sub="ГАТ Ф. И-154 оп. 8 д. 579, кадр 347">📜 Скан 1850 (к. 347)</a></td>
+            <td><strong>Прямой пра(6)дед Матвея!</strong> Родился за 28 лет до восстания Костюшко (1794)</td>
+          </tr>
+          <tr>
+            <td><strong>Еремей Данилов Кугаевский</strong> (+ 2-я жена Настасья Васильева)</td>
+            <td>~1788 – 1853 (46→62)</td>
+            <td>д. Байкалова</td>
+            <td>
+              <div class="doc-links" style="margin-top:0">
+                <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — Еремей Данилов (62)" data-lb-sub="ГАТ Ф. И-154 оп. 8 д. 579, кадр 347">📜 1850</a>
+                <a class="doc-chip" href="docs/007577788_00797.jpg" data-lb-title="10-я ревизия 1858 г. — Еремей Данилов (ум. 1853)" data-lb-sub="ГАТ Ф. И-154 оп. 8 д. 802, кадр 797">📜 1858</a>
+              </div>
+            </td>
+            <td><strong>Прямой пра(5)дед!</strong> Отец Матвея (наш), Семёна, Якова (ум. 1840), Леонтия, Ивана (рекрут 1836) и Степана</td>
+          </tr>
+          <tr>
+            <td><strong>Семён Еремеев Кугаевский</strong> (+ жена Елена Спиридонова)</td>
+            <td>~1812 – 1897+ (22→38→45½→81)</td>
+            <td>д. Байкалова → выс. Березянский (Л. 28)</td>
+            <td><a class="doc-chip" href="scans/007586843_00209.jpg" data-lb-title="Перепись 1897 г. — Семён Еремеев Кугаевский (81 г.)" data-lb-sub="ГАТ Ф. И-417 оп. 2 д. 4076, Лист № 28, кадр 00209">📄 Скан 1897 (Л. 28)</a></td>
+            <td>Родной брат нашего пра(4)деда Матвея Еремеева; отец близнецов Андрея и Василия Семёновых (46 в 1897)</td>
+          </tr>
+          <tr>
+            <td><strong>Леонтий Еремеев Кугаевский</strong> → Николай → Абросим → <strong>Данил Абросимович</strong></td>
+            <td>Леонтий ~1815; Данил ~1896</td>
+            <td>д. Байкалова → выс. Березянский (к. 201)</td>
+            <td><a class="doc-chip" href="scans/007586843_00201.jpg" data-lb-title="Перепись 1897 г. — Николай Леонтьев 64, Абросим 31, Даниил 1 г." data-lb-sub="ГАТ Ф. И-417 оп. 2 д. 4076, кадр 00201">📄 Скан 1897 (к. 201)</a></td>
+            <td>Родной брат Матвея Еремеева; его правнук Данил Абросимович репрессирован в 1937 г.</td>
+          </tr>
+          <tr>
+            <td><strong>Степан Еремеев Кугаевский</strong> → Дмитрий (55) и Семён (43)</td>
+            <td>Степан ~1822; Дм. ~1845; Сем. ~1853</td>
+            <td>д. Байкалова → выс. Березянский (Л. 6)</td>
+            <td><a class="doc-chip" href="scans/007586843_00163.jpg" data-lb-title="Перепись 1897 г. — Семён (43) и Дмитрий (55) Степановы" data-lb-sub="ГАТ Ф. И-417 оп. 2 д. 4076, Лист № 6, кадр 00163">📄 Скан 1897 (Л. 6)</a></td>
+            <td>Родной брат Матвея Еремеева; его сыновья — двоюродные братья Степана Матвеева</td>
+          </tr>
+          <tr>
+            <td><strong>Пётр Степанов Кугаевский</strong> (+ жена Анна Фёдорова, 5 детей)</td>
+            <td>род. ~1859 (11 в 1870, 17 в 1876, 40 в 1897)</td>
+            <td>д. Байкалова → выс. Березянский (Л. 30)</td>
+            <td><a class="doc-chip" href="scans/007586843_00213.jpg" data-lb-title="Перепись 1897 г. — Лист № 30: Пётр Степанов (40)" data-lb-sub="ГАТ Ф. И-417 оп. 2 д. 4076, кадр 00213">📄 Скан 1897 (Л. 30)</a></td>
+            <td><strong>Родной брат</strong> прапрапрадеда Михаила Степанова — жил на соседнем дворе!</td>
+          </tr>
+          <tr>
+            <td><strong>Михаил (младший) Степанов Кугаевский</strong> (+ жена Анна Егорова)</td>
+            <td>род. ~1866 (5 в 1870, 10 в 1876, 28 в 1897)</td>
+            <td>выс. Березянский (Л. 2, дом отца)</td>
+            <td><a class="doc-chip" href="scans/007586843_00155.jpg" data-lb-title="Перепись 1897 г. — Лист № 2: Степан Матвеев (71) и младший сын Михаил (28)" data-lb-sub="ГАТ Ф. И-417 оп. 2 д. 4076, кадр 00155">📄 Скан 1897 (Л. 2)</a></td>
+            <td><strong>Родной младший брат-тёзка</strong> нашего Михаила (в 1870/76 г. прямо записан «Михаилъ же»!)</td>
+          </tr>
+          <tr>
+            <td><strong>Кугаевский Григорий Андреевич</strong></td>
+            <td>21.01.1917 – 04.07.1989</td>
+            <td>д. Берёзовка, Байкаловский р-н</td>
+            <td><a class="doc-chip ext" href="https://www.moypolk.ru/" target="_blank" rel="noopener">🔗 Бессмертный полк</a></td>
+            <td>Страницу ведёт внучка <strong>Елена Ульянова (г. Тюмень)</strong> — потенциальный контакт родни</td>
+          </tr>
+          <tr>
+            <td><strong>Кугаевские д. Берёзовка в ВОВ (43 бойца)</strong></td>
+            <td>1895–1926 г.р.</td>
+            <td>д. Берёзовка (вкл. 6 из ХМАО/ЯНАО)</td>
+            <td><a class="doc-chip ext" href="https://pamyat-naroda.ru/heroes/" target="_blank" rel="noopener">🔗 Память народа</a></td>
+            <td>В т.ч. Иван Прокопьевич (1913–1942 — вероятный племянник Константина). Тёзки Василий К. (1914) и Фёдор М. (1902) исключены</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- TAB 4: TIMELINE -->
+    <section id="timeline" class="panel">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">~1610–1624 <span class="badge b-idx" style="margin-left:8px">Исторический исток фамилии (Грамота 1620 г. и Дозорная книга 1623–1624 гг.)</span> <span class="badge b-hyp" style="margin-left:4px">Польско-литовский след Смутного времени!</span></div>
+          <div>В Тобольском уезде одновременно зафиксированы два ключевых двора у истоков названия <strong>Кугаево / Кугаевские</strong>:<br/>
+          • <strong>«Литвин» Ян Куга (Ян Куча)</strong> — выходец из Речи Посполитой (Польши/ВКЛ), служилый человек иноземной роты Тобольска. По <strong>царской грамоте Михаила Фёдоровича от 3 июня 1620 г.</strong> (Г. Ф. Миллер «История Сибири») ходил за солью к Ямышевскому озеру и возглавлял 24-недельное посольство к джунгарскому тайше Хара-Хуле; в Дозорной книге 1623 г.: <em>«Во дворе литвин Ян Куга»</em>.<br/>
+          • <strong>Васька Савельев (Савин) Кугаевской</strong> с братьями Поспелко, Тренько и Десяткой (Дозорная книга 1623–1624 гг.: <em>«в Рождественском Погосте двор Васьки Савина Кугаевского»</em>).<br/>
+          <em>⚠️ Прямая родственная связь Яна Куги, Василия Савельева и нашего Лариона (~1630) пока не доказана (альтернативная этимология — от слова «куга», рогоз/камыш), но если они связаны, то семейное предание деда о «высылке из Польши» — это 400-летнее эхо Смутного времени (за 180 лет до Костюшко)!</em></div>
+          <div class="doc-links">
+            <a class="doc-chip ext" href="https://forum.vgd.ru/post/8145/178841/p5475004.htm#pp5475004" target="_blank" rel="noopener">📜 Грамота 3 июня 1620 г. (ВГД / Миллер № 147)</a>
+            <a class="doc-chip ext" href="https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D0%B3%D0%B0%D0%B5%D0%B2%D0%BE" target="_blank" rel="noopener">🔗 Статья «Кугаево» (Дозорная книга 1623–1624)</a>
+            <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Форум ВГД № 178841 (Ян Куга и Кугаевские)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">~1660–1710 <span class="badge b-idx" style="margin-left:8px">Перепись С. У. Ремезова 1710 г. (РГАДА Ф. 214 оп. 1 д. 1320)</span></div>
+          <div>В д. Байкаловой (Бронниковой тож) живёт наш пра(10)дед <strong>Максим Ларионов Кугаевской</strong> (50 лет, род. ~1660) с женой <strong>Ариной</strong> (50) и детьми: <strong>Парфёном (15 лет, род. ~1695 — наш пра(9)дед!)</strong>, Калиной (1 г.), Татьяной (19) и двумя Авдотьями (10 и 7). Переписную книгу составил и подписал сам легендарный картограф Сибири <strong>Семён Ульянович Ремезов</strong>!</div>
+          <div class="doc-links">
+            <a class="doc-chip ext" href="http://census1710.narod.ru/perepis/214_1_1320.htm" target="_blank" rel="noopener">📜 Перепись С. У. Ремезова 1710 г. (census1710)</a>
+            <a class="doc-chip ext" href="https://forum.vgd.ru/6043/171801/" target="_blank" rel="noopener">🔗 Выписка д. Байкалова (ВГД № 171801)</a>
+            <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Роспись Кугаевских (ВГД № 178841)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1728–1763 <span class="badge b-idx" style="margin-left:8px">3-я ревизия 1763 г. (РГАДА Ф. 350 оп. 2 д. 3578)</span></div>
+          <div><strong>Парфён Максимов</strong> умирает в 1751 г.; его младший сын Михайло в 1758 г. уходит в рекруты (Семилетняя война!). Старший сын — наш пра(8)дед <strong>Назар Парфёнов Кугаевских</strong> (35 лет в 1763 г., род. ~1728) с женой <strong>Вассой Никитиной</strong> (из д. Луговой) растит детей: <strong>Парфёна (17)</strong>, <strong>Кирилла (4)</strong>, <strong>Ульяну (9)</strong>, Афанасия (6) и Степаниду (15).</div>
+          <div class="doc-links">
+            <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Выписка 3-й ревизии 1763 г. (ВГД № 178841)</a>
+            <a class="doc-chip ext" href="https://online.archives.ru/" target="_blank" rel="noopener">🏛️ РГАДА Ф. 350 оп. 2 д. 3578 (1146 л.)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1791 год <span class="badge b-doc" style="margin-left:8px">Подлинный скан 1791 г. (100% стыковка с 1763 г.!)</span></div>
+          <div><strong>Исповедная ведомость № 16 Липоярского/Липовского прихода (ГАТ Ф. И-156 оп. 20 д. 44/46, DGS 007577884, кадры 859–866):</strong> в д. Байкаловой (46 дворов) на <strong>Дворе № 35</strong> живут <strong>Парфён Назаров Кугаев (46 — ровно +28 лет к 1763 г.!)</strong> с женой <strong>Настасьей Игнатьевой (56)</strong>, сын <strong>Данило (24, ~1767)</strong> с женой <strong>Анной Фёдоровой (24)</strong> и 2-летним сыном <strong>Еремеем (~1789)</strong>! Рядом на Дворе № 45 — брат <strong>Кирилл Назаров (33)</strong>, на Дворе № 1 — сестра <strong>Ульяна Назарова (36)</strong>, на Дворе № 37 — двоюродный дядя Михей Калинин (52)!</div>
+          <div class="doc-links">
+            <a class="doc-chip" href="docs/007577884_00846.jpg" data-lb-title="1791 г. — Обложка: «№ 16 Роспись Липоярскаго Села за 1791 годъ»" data-lb-sub="ГАТ Ф. И-156 оп. 20 д. 44/46, кадр 846">📜 Титул 1791 (к. 846)</a>
+            <a class="doc-chip" href="docs/007577884_00859.jpg" data-lb-title="1791 г. — Начало д. Байкаловой (46 дворов) и сестра Ульяна Назарова" data-lb-sub="кадр 859">📜 Начало д. Байкаловой (к. 859)</a>
+            <a class="doc-chip" href="docs/007577884_00864.jpg" data-lb-title="1791 г. — Двор № 35: Парфён Назаров (46), Данил (24), Еремей (2)" data-lb-sub="ГАТ Ф. И-156 оп. 20 д. 44/46, кадр 864">📜 Наш Двор № 35 (к. 864)</a>
+            <a class="doc-chip" href="docs/007577884_00865.jpg" data-lb-title="1791 г. — Двор № 45: родной брат Кирилл Назаров (33)" data-lb-sub="кадр 865">📜 Брат Кирилл (к. 865)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">~1828 <span class="badge b-doc" style="margin-left:8px">Подтверждено сканами 1850–1897 гг.</span></div>
+          <div>У <strong>Матвея Еремеева Кугаевского</strong> (тёзки Матвея!) рождается сын <strong>Степан Матвеев</strong> (6 лет в 1834 г., 22 в 1850 г.); сам Матвей выбывает до 1834 г., и Степан записан прямо как <em>«Еремея Данилова внукъ Степанъ Матвѣевъ»</em>.</div>
+          <div class="doc-links">
+            <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — «Еремея Данилова внукъ Степанъ Матвѣевъ» (6 в 1834 → 22 в 1850)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 579, кадр 347">📜 Скан 1850 (к. 347)</a>
+            <a class="doc-chip" href="docs/007577788_00797.jpg" data-lb-title="10-я ревизия 1858 г. — Степан Матвеев (29½)" data-lb-sub="ГАТ Ф. И-154, оп. 8, д. 802, кадр 797">📜 Скан 1858 (к. 797)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">12 декабря 1850 <span class="badge b-doc" style="margin-left:8px">Подлинный скан</span></div>
+          <div><strong>9-я ревизия (ГАТ Ф. И-154 оп. 8 д. 579, кадры 347–348):</strong> зафиксированы смерть <strong>Данилы Парфёнова</strong> (1849), 62-летний <strong>Еремей Данилов</strong>, 22-летний внук <strong>Степан Матвеев</strong> и полугодовалый младенец <strong>Михайло Степанов (½ года — род. летом 1850 г.!)</strong>.</div>
+          <div class="doc-links">
+            <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия, 12 декабря 1850 г. — Семья № 64" data-lb-sub="ГАТ Ф. И-154 оп. 8 д. 579, кадр 347">📜 Скан 1850 (к. 347)</a>
+            <a class="doc-chip" href="docs/007577705_00348.jpg" data-lb-title="9-я ревизия 1850 г. — Продолжение семьи № 64" data-lb-sub="ГАТ Ф. И-154 оп. 8 д. 579, кадр 348">📜 Скан 1850 (к. 348)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">22 июня 1858 <span class="badge b-doc" style="margin-left:8px">Подлинный скан</span></div>
+          <div><strong>10-я ревизия (д. 802, кадры 797–798):</strong> Еремей умер в 1853 г.; Степану Матвееву 29½ лет, его сыну Михайлу — 8 лет. В списке ссыльных д. Байкаловой (д. 794, кадр 564) — 0 Кугаевских.</div>
+          <div class="doc-links">
+            <a class="doc-chip" href="docs/007577788_00797.jpg" data-lb-title="10-я ревизия, 22 июня 1858 г. — Семья № 64/56" data-lb-sub="ГАТ Ф. И-154 оп. 8 д. 802, кадр 797">📜 Скан 1858 (к. 797)</a>
+            <a class="doc-chip" href="docs/007577786_00564.jpg" data-lb-title="10-я ревизия 1858 г. — Ссыльные д. Байкаловой (0 Кугаевских)" data-lb-sub="ГАТ Ф. И-154 оп. 8 д. 794, кадр 564">📜 Ссыльные (к. 564)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1870–1876 <span class="badge b-doc" style="margin-left:8px">Подлинный скан</span></div>
+          <div><strong>Исповедные ведомости Покровской ц. с. Булашевского (Ф. И-130 оп. 1 д. 18, к. 952 и 743):</strong> между 1871 и 1876 гг. семья перебирается из д. Байкаловой в новый <strong>«Деревни Березовой Выселокъ»</strong>! У Степана растут старший <strong>Михаил (27, 1-я жена Марфа Михайлова 22)</strong>, <strong>Пётр (17)</strong> и младший <strong>«Михаилъ же» (10)</strong>!</div>
+          <div class="doc-links">
+            <a class="doc-chip" href="docs/007583472_00952.jpg" data-lb-title="Исповедная ведомость 1870/71 г. — Двор № 251 (д. Байкалова)" data-lb-sub="ГАТ Ф. И-130 оп. 1 д. 18, кадр 952">📜 Скан 1870/71 (к. 952)</a>
+            <a class="doc-chip" href="docs/007583472_00743.jpg" data-lb-title="Исповедная ведомость 1876 г. — Деревни Березовой Выселокъ" data-lb-sub="ГАТ Ф. И-130 оп. 1 д. 18, кадр 743">📜 Скан 1876 (к. 743)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2 октября 1882 <span class="badge b-doc" style="margin-left:8px">Письмо РУФСБ + 1897 г.</span></div>
+          <div>В д. Берёзовка у <strong>Михаила Степанова</strong> и его 2-й жены <strong>Федосьи Васильевой</strong> рождается прапрадед <strong>Константин Михайлович Кугаевский</strong>.</div>
+          <div class="doc-links">
+            <a class="doc-chip" href="docs/fsb_r2032_p1.jpg" data-lb-title="Дата рождения 2 октября 1882 г. в анкете НКВД 1937 г." data-lb-sub="Письмо РУФСБ России по Тюменской области от 09.11.2026 № 126/К-1787 (стр. 1)">📜 Письмо ФСБ (стр. 1)</a>
+            <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Константин в детстве (стр. 4)" data-lb-sub="ГАТ Ф. И-417 оп. 2 д. 4076, кадр 00211">📄 Скан 1897</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1897 <span class="badge b-doc" style="margin-left:8px">Подлинный скан</span></div>
+          <div><strong>Первая всеобщая перепись (д. 4076):</strong> в выселке Березянском живут сразу 3 поколения нашей прямой линии — 71-летний <strong>Степан Матвеев</strong> (Л. 2), его сыновья <strong>Михаил</strong> (Л. 29, 7 детей вкл. <strong>Константина</strong>), <strong>Пётр</strong> (Л. 30) и младший <strong>Михаил</strong> (Л. 2).</div>
+          <div class="doc-links">
+            <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Лист № 29 (Семья Михаила Степанова)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00211">📄 Лист 29 (Михаил)</a>
+            <a class="doc-chip" href="scans/007586843_00155.jpg" data-lb-title="Перепись 1897 г. — Лист № 2 (Степан Матвеев 71)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00155">📄 Лист 2 (Степан)</a>
+            <a class="doc-chip" href="scans/007586843_00219.jpg" data-lb-title="Перепись 1897 г. — Лист № 33 (ссыльные выселка)" data-lb-sub="ГАТ Ф. И-417, оп. 2, д. 4076, кадр 00219">📄 Лист 33 (ссыльные)</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">12 сентября — 14 октября 1937 <span class="badge b-doc" style="margin-left:8px">Письмо РУФСБ</span></div>
+          <div>Арест Константина Михайловича (12.09), приговор тройки УНКВД (10.10, п. 10 ст. 58 УК РСФСР), расстрел в Тобольске (14.10.1937). Дело № Р-2032. Реабилитирован 30 декабря 1956 г.</div>
+          <div class="doc-links">
+            <a class="doc-chip" href="docs/fsb_r2032_p1.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — стр. 1" data-lb-sub="Дело № Р-2032">📜 ФСБ стр. 1</a>
+            <a class="doc-chip" href="docs/fsb_r2032_p2.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — стр. 2" data-lb-sub="Арест, расстрел (1937) и реабилитация (1956)">📜 ФСБ стр. 2</a>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">26 января 1945 — 2027 <span class="badge b-doc" style="margin-left:8px">Публикации</span> <span class="badge b-fam" style="margin-left:4px">Проверить ЗАГС по прадеду Фёдору</span></div>
+          <div>В г. Ханты-Мансийске в семье сельского учителя <strong>Фёдора Константиновича Кугаевского</strong> рождается <strong>Валерий Фёдорович Кугаевский</strong> (поэт, Почётный гражданин Октябрьского р-на ХМАО). Вместе с супругой <strong>Любовью</strong> они вырастили троих детей (<strong>Фёдора, Светлану и Надежду</strong>) и семерых внуков!</div>
+          <div class="doc-links">
+            <a class="doc-chip ext" href="https://okrlib.ru/" target="_blank" rel="noopener">🔗 okrlib.ru</a>
+            <a class="doc-chip ext" href="https://ugra-news.ru/" target="_blank" rel="noopener">🔗 ugra-news.ru</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ROADMAP -->
+    <section id="roadmap" class="panel">
+      <div class="gen-row sans">
+        <h2 style="font-family: Georgia, serif; color: var(--accent); margin-top: 0;">Что уже пройдено в Томе I и план для Тома II</h2>
+        <ul class="checklist">
+          <li>✅ <strong>ПРОЙДЕНО 17 ПОКОЛЕНИЙ (~1570–2027 — ~455 лет сибирской истории!):</strong> дело ФСБ Р-2032, Перепись 1897 г. (69 сканов д. 4076), Исповедные ведомости с. Булашево 1870/71 и 1876 гг. (<code>DGS 007583472</code>), 10-я ревизия 1858 г. (<code>DGS 007577788</code> + ссыльные <code>007577786</code>), 9-я ревизия 1850 г. (<code>DGS 007577705</code>), Исповедная ведомость 1791 г. (<code>DGS 007577884</code>, к. 846–865 — тройная стыковка с 3-й ревизией 1763 г. <code>РГАДА Ф. 350 оп. 2 д. 3578</code>, Переписью С. У. Ремезова 1710 г. <code>РГАДА Ф. 214 оп. 1 д. 1320</code>, Переписью Л. Поскочина 1681–1683 гг. <code>Ф. 214 оп. 5 д. 261</code> и Дозорной книгой 1623 г.)!</li>
+          <li><strong>Цель 1 — Закрепить связку XX века (новогодняя поездка к деду в пгт Октябрьское!):</strong> сходить с Валерием Фёдоровичем в <strong>ЗАГС</strong> за справками с графой «Иные сведения» (рождение В.Ф. 26.01.1945 и брак Фёдора Константиновича) + подать онлайн-запрос в <a href="https://gahmao.ru/" target="_blank" rel="noopener"><strong>Госархив Югры</strong></a> (личное дело учителя Фёдора Константиновича) и похозяйственные книги д. Берёзовка <strong>Ф. Р-1050</strong> (1934–1955 гг.).</li>
+          <li><strong>Цель 2 — Проверить XVII век и гипотезу о литвине Яне Куге (1620–1683):</strong> посмотреть на <a href="https://online.archives.ru/" target="_blank" rel="noopener"><strong>online.archives.ru</strong></a> оригиналы дел РГАДА (<code>Ф. 214 оп. 5 д. 261</code>, <code>Ф. 214 оп. 1 д. 1320</code>, <code>Ф. 350 оп. 2 д. 3578</code> + ранние окладные книги Тобольска 1590–1629 гг.), а для проверки происхождения мужской линии — сдать <strong>Y-ДНК тест</strong>!</li>
+          <li><strong>Цель 3 — Судьба тёзки Матвея Еремеева (~1805–1834) и ветка Нартымовых:</strong> проверить метрические книги с. Липовского за 1807–1844 гг. (<a href="https://www.familysearch.org/en/search/catalog/koha:720262" target="_blank" rel="noopener"><code>koha:720262</code>, DGS <code>007578077</code></a>), 8-ю ревизию 1834 г. и материнскую линию <strong>Нартымовых</strong> из с. Елизарово.</li>
+        </ul>
+        <div class="doc-links" style="margin-top: 14px;">
+          <a class="doc-chip" href="gift_booklet.html">🎁 Открыть семейную родословную книгу (12 стр. A4 / PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PERSON MODAL -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h3 id="mTitle"></h3>
+      <div id="mBody" class="sans" style="font-size: 0.93rem;"></div>
+    </div>
+  </div>
+
+  <!-- DOCUMENT LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightbox">
+    <div class="lightbox-bar">
+      <div>
+        <div class="lightbox-title" id="lbTitle"></div>
+        <div class="lightbox-sub" id="lbSub"></div>
+      </div>
+      <div class="lightbox-actions">
+        <button class="lb-btn" id="lbZoom">🔍 Увеличить / Сброс</button>
+        <a class="lb-btn" id="lbOpen" href="#" target="_blank" rel="noopener">↗ Открыть оригинал</a>
+        <button class="lb-btn" id="lbClose">✕ Закрыть</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lbImg" src="" alt="Архивный документ" />
+    </div>
+  </div>
+
+  <script>
+    const details = {
+      savely: {
+        title: "Савелий Самойлов (~1570-е — нач. XVII в.)",
+        body: `<p><strong>Статус:</strong> пра(13)дед Матвея (эпоха Ивана Грозного и похода Ермака!). 🔵 По росписи на ВГД № 178841 (Дозорная книга 1623 г.) его четверо сыновей — <strong>Васька (Василий), Поспелко (Андрей), Тренько и Десятка Савельевы Кугаевские</strong> — держали крупное хозяйство в Тобольском уезде (26 четей пашни, 20 четей перелога, 500 копен сена).</p>
+               <div class="doc-links"><a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 ВГД № 178841</a></div>`
+      },
+      pospelko: {
+        title: "Андрей (Поспелко) Савельев Кугаевской (~1600 – 1623+)",
+        body: `<p><strong>Статус:</strong> пра(12)дед Матвея. 🔵 В <strong>Дозорной книге 1623 г.</strong> записан вместе с братьями Васькой, Тренько и Десяткой Савельевыми Кугаевскими. «Поспелко» — мирское прозвище (от него фамилия Поспеловы у его сыновей Ларки и Григория Андреева в 1681–1683 гг.), а «Андрей» — крестильное имя.</p>
+               <div class="doc-links"><a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 ВГД № 178841</a></div>`
+      },
+      larion: {
+        title: "Ларион («Ларка») Андреев Поспелов / Кугаевской (~1630–1683+)",
+        body: `<p><strong>Статус:</strong> пра(11)дед Матвея! 🔵 <strong>ПОДТВЕРЖДЁН В ПЕРЕПИСИ ЛЬВА ПОСКОЧИНА 1681–1683 гг.</strong> (<code>РГАДА Ф. 214 оп. 5 д. 261</code>, д. Байкалова / Бронникова тож на р. Салаирке): <em>«Во дворе Ларка Андреив сын Поспелов. Сказал: родился де он в той же Бронникове деревне. У него сын Максимко 23 лет»</em> (через 27 лет в 1710 г. — Максим Ларионов Кугаевской, ровно 50 лет!).</p>
+               <div class="doc-links">
+                 <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 ВГД № 178841 (Выписка 1681–1683 гг.)</a>
+                 <a class="doc-chip ext" href="https://forum.vgd.ru/post/8145/178841/p5475004.htm#pp5475004" target="_blank" rel="noopener">📜 Грамота 1620 г. о Яне Куче/Куге</a>
+                 <a class="doc-chip ext" href="https://online.archives.ru/" target="_blank" rel="noopener">🏛️ Портал РГАДА (Москва)</a>
+               </div>`
+      },
+      maksim_l: {
+        title: "Максим Ларионов Кугаевской (~1660) & Арина (~1660)",
+        body: `<p><strong>Статус:</strong> пра(10)дед и пра(10)бабушка Матвея. 🔵 <strong>Переписная книга Тобольского уезда 1710 г.</strong> (<code>РГАДА Ф. 214 оп. 1 д. 1320</code>, д. Байкалова / Бронникова тож), составленная лично <strong>Семёном Ульяновичем Ремезовым</strong>: оброчный крестьянин Максим Ларионов 50 лет, жена Арина 50 лет, дети: <strong>Парфён (15)</strong>, <strong>Калина (1, ум. 1761)</strong>, Татьяна (19), Авдотья (10) и Авдотья (7).</p>
+               <div class="doc-links">
+                 <a class="doc-chip ext" href="https://forum.vgd.ru/6043/171801/" target="_blank" rel="noopener">🔗 ВГД № 171801 (д. Байкалова, 1710 г.)</a>
+                 <a class="doc-chip ext" href="http://census1710.narod.ru/perepis/214_1_1320.htm" target="_blank" rel="noopener">📜 Перепись С. У. Ремезова (census1710)</a>
+                 <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 ВГД № 178841 (Кугаевские)</a>
+               </div>`
+      },
+      parfen_m: {
+        title: "Парфён Максимов Кугаевских (~1695 – 1751)",
+        body: `<p><strong>Статус:</strong> пра(9)дед Матвея. 🔵 <strong>Перепись 1710 г.</strong> (15 лет) + <strong>3-я ревизия 1763 г.</strong> (<code>РГАДА Ф. 350 оп. 2 д. 3578</code>: умер в 1751 г.). Сыновья: <strong>Назар Парфёнов (~1728, наш!)</strong> и <strong>Михайло</strong> (взят в рекруты в 1758 г., Семилетняя война).</p>
+               <div class="doc-links">
+                 <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 Выписка 1710 и 1763 гг. (ВГД № 178841)</a>
+                 <a class="doc-chip ext" href="https://online.archives.ru/" target="_blank" rel="noopener">🏛️ РГАДА Ф. 350 оп. 2 д. 3578</a>
+               </div>`
+      },
+      nazar_p: {
+        title: "Назар Парфёнов Кугаевских (~1728) & Васса Никитина",
+        body: `<p><strong>Статус:</strong> пра(8)дед и пра(8)бабушка Матвея. 🟢 Подтверждено отчествами троих детей в локальных сканах 1791 г. + 🔵 <strong>3-я ревизия 1763 г.</strong> (<code>РГАДА Ф. 350 оп. 2 д. 3578</code>): 35 лет, жена <strong>Васса Никитина</strong> из д. Луговой; дети: <strong>Парфён (17 → 46 в 1791!)</strong>, <strong>Кирило (4 → 33 в 1791!)</strong>, <strong>Ульяна (9 → 36 в 1791!)</strong>, Афанасий (6), Степанида (15).</p>
+               <div class="doc-links">
+                 <a class="doc-chip" href="docs/007577884_00864.jpg" data-lb-title="1791 г. — Сын Парфён Назаров (46)" data-lb-sub="ГАТ Ф. И-156 оп. 20 д. 44/46, кадр 864">📜 Сын Парфён (1791)</a>
+                 <a class="doc-chip" href="docs/007577884_00865.jpg" data-lb-title="1791 г. — Сын Кирилл Назаров (33)" data-lb-sub="кадр 865">📜 Сын Кирилл (1791)</a>
+                 <a class="doc-chip" href="docs/007577884_00859.jpg" data-lb-title="1791 г. — Дочь Ульяна Назарова (36)" data-lb-sub="кадр 859">📜 Дочь Ульяна (1791)</a>
+                 <a class="doc-chip ext" href="https://forum.vgd.ru/614/178841/" target="_blank" rel="noopener">🔗 3-я ревизия 1763 г. (ВГД № 178841)</a>
+               </div>`
+      },
+      parfen: {
+        title: "Парфён Назаров Кугаев (~1745) & Настасья Игнатьева (~1735)",
+        body: `<p><strong>Статус:</strong> пра(7)дед и пра(7)бабушка Матвея. 🟢 <strong>ПОДТВЕРЖДЕНО СКАНОМ 1791 г.</strong> (<code>ГАТ Ф. И-156 оп. 20 д. 44/46</code>, локально: <code>docs/007577884_00864.jpg</code>, Двор № 35, д. Байкалова): <strong>46 лет</strong> (17 лет в 1763 г.), жена <strong>Настасья Игнатьева (56)</strong>, дети: <strong>Данил (24)</strong> с женой <strong>Анной Фёдоровой (24)</strong> и сыном <strong>Еремеем (2)</strong>, Филат (14), Параскева (19), Фекла (17).</p>
+               <div class="doc-links">
+                 <a class="doc-chip" href="docs/007577884_00864.jpg" data-lb-title="Исповедная ведомость 1791 г. — Двор № 35: Парфён Назаров (46)" data-lb-sub="ГАТ Ф. И-156 оп. 20 д. 44/46, кадр 864">📜 Скан 1791 (Двор № 35)</a>
+                 <a class="doc-chip" href="docs/007577884_00865.jpg" data-lb-title="1791 г. — Двор № 45: родной брат Кирилл Назаров (33)" data-lb-sub="кадр 865">📜 Брат Кирилл (к. 865)</a>
+               </div>`
+      },
+      danila: {
+        title: "Данило Парфёнов Кугаев(ский) (~1767 – 1849) & Анна Фёдорова (~1767)",
+        body: `<p><strong>Статус:</strong> пра(6)дед и пра(6)бабушка Матвея. 🟢 <strong>ПОДТВЕРЖДЕНО ДВУМЯ ЛОКАЛЬНЫМИ СКАНАМИ:</strong> 1791 г. (<code>docs/007577884_00864.jpg</code>, Двор № 35: 24 года, жена <strong>Анна Фёдорова 24</strong>, сын Еремей 2) и 9-я ревизия 1850 г. (<code>docs/007577705_00347.jpg</code>: 68 лет в 1834 г., умер в 1849 г.).</p>
+               <div class="doc-links">
+                 <a class="doc-chip" href="docs/007577884_00864.jpg" data-lb-title="Исповедная ведомость 1791 г. — Данил (24), Анна Фёдорова (24), Еремей (2)" data-lb-sub="кадр 864">📜 Скан 1791 (к. 864)</a>
+                 <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — Данило Парфёнов (~1767–1849)" data-lb-sub="ГАТ Ф. И-154 оп. 8 д. 579, кадр 347">📜 Скан 1850 (к. 347)</a>
+               </div>`
+      },
+      eremey: {
+        title: "Еремей Данилов Кугаевский (~1788 – 1853)",
+        body: `<p><strong>Статус:</strong> пра(5)дед Матвея. 🟢 <strong>ПОДТВЕРЖДЕНО СКАНАМИ</strong> 9-й ревизии 1850 г. (к. 347–348: 46 лет в 1834, 62 в 1850) и 10-й ревизии 1858 г. (к. 797: умер в 1853 г.).</p>
+               <p>Отец 6 сыновей от 1-й жены: <strong>Матвея</strong> (наш предок), <strong>Семёна</strong> (~1812, дожил до 81 года в 1897 г.!), <strong>Якова</strong> (ум. 1840), <strong>Леонтия</strong> (~1815), <strong>Ивана</strong> (рекрут 1836) и <strong>Степана</strong> (~1822). 2-я жена: <strong>Настасья Васильева</strong> (43 в 1850, 50 в 1858).</p>
+               <div class="doc-links">
+                 <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="9-я ревизия 1850 г. — Еремей Данилов (62)" data-lb-sub="кадр 347">📜 1850 (к. 347)</a>
+                 <a class="doc-chip" href="docs/007577705_00348.jpg" data-lb-title="9-я ревизия 1850 г. — Сыновья Еремея" data-lb-sub="кадр 348">📜 1850 (к. 348)</a>
+                 <a class="doc-chip" href="docs/007577788_00797.jpg" data-lb-title="10-я ревизия 1858 г. — Еремей (ум. 1853)" data-lb-sub="кадр 797">📜 1858 (к. 797)</a>
+               </div>`
+      },
+      nastasya: {
+        title: "1-я жена Еремея Данилова & Настасья Васильева (~1808)",
+        body: `<p>Все 6 сыновей Еремея Данилова (включая нашего Матвея) родились от его <strong>1-й жены</strong> (имя предстоит узнать в метриках Липово <code>DGS 007578077</code>). 2-я жена <strong>Настасья Васильева</strong> (43 г. в 1850, 50 л. в 1858) пережила мужа.</p>`
+      },
+      matvey_e: {
+        title: "Матвей Еремеев Кугаевский (~1805–1811 — до 1834)",
+        body: `<p><strong>Статус:</strong> пра(4)дед Матвея и его <strong>прямой предок-тёзка</strong>! 🟢 Подтверждено сканами 1850 (к. 347) и 1858 (к. 797): <em>«Еремея Данилова внукъ Степанъ Матвѣевъ»</em>.</p>
+               <p>Выбыл (умер молодым или был взят в рекруты) между рождением Степана (~1828) и 8-й ревизией 1834 г. Точную дату брака и смерти можно проверить в метриках с. Липово за 1807–1844 гг. (<code>koha:720262</code>, <code>DGS 007578077</code>).</p>`
+      },
+      stepan: {
+        title: "Степан (Стефан) Матвеев Кугаевский (род. ~1828)",
+        body: `<p><strong>Статус:</strong> пра(3)дед Матвея. 🟢 <strong>ПОДТВЕРЖДЕНО 5 ЛОКАЛЬНЫМИ СКАНАМИ:</strong> 1850 (6 в 1834, 22 в 1850), 1858 (29½), 1870/71 (42 г., д. Байкалова), 1876 (48 л., <em>«Деревни Березовой Выселокъ»</em>), 1897 (71 г., Лист № 2)!</p>
+               <p>Отец 4 детей: <strong>Михаила-старшего (~1850, наш предок!)</strong>, <strong>Анисии (~1855)</strong>, <strong>Петра (~1859, Л. 30)</strong> и младшего сына-тёзки <strong>«Михаила же» (~1866, Л. 2)</strong>!</p>
+               <div class="doc-links">
+                 <a class="doc-chip" href="docs/007577705_00347.jpg" data-lb-title="1850 г. — Степан Матвеев (22)" data-lb-sub="кадр 347">📜 1850</a>
+                 <a class="doc-chip" href="docs/007577788_00797.jpg" data-lb-title="1858 г. — Степан Матвеев (29½)" data-lb-sub="кадр 797">📜 1858</a>
+                 <a class="doc-chip" href="docs/007583472_00952.jpg" data-lb-title="1870/71 г. — Стефан Матвеев (42), Михаил (21), Пётр (11), «Михаилъ же» (5)" data-lb-sub="кадр 952">📜 1870</a>
+                 <a class="doc-chip" href="docs/007583472_00743.jpg" data-lb-title="1876 г. — Стефан Матвеев (48) в выселке Берёзовом" data-lb-sub="кадр 743">📜 1876</a>
+                 <a class="doc-chip" href="scans/007586843_00155.jpg" data-lb-title="1897 г. — Степан Матвеев (71, Л. 2)" data-lb-sub="кадр 00155">📄 1897</a>
+               </div>`
+      },
+      anna_af: {
+        title: "Анна Андреева Кугаевская (род. ~1823–1828)",
+        body: `<p><strong>Статус:</strong> пра(3)бабушка Матвея. 🟢 Подтверждена в 5 документах (1850–1897): 22 в 1850, 29 в 1858 (<em>Анна Андрѣева</em>), 45 в 1870/71 (<em>Анна Андреева</em>), 50 в 1876 (<em>Анна Андреева</em>), 74 в 1897 (<em>Анна Андрѣева</em>, Лист № 2).</p>`
+      },
+      mikhail: {
+        title: "Михаил Степанов Кугаевский (род. лето 1850 г.)",
+        body: `<p><strong>Статус:</strong> прапрапрадед Матвея. 🟢 <strong>ПОДТВЕРЖДЕНО 5 ДОКУМЕНТАМИ:</strong></p>
+               <ul>
+                 <li><strong>12.12.1850</strong> (<code>DGS 007577705</code> к. 347): новорождённый <strong>½ года</strong> → родился летом 1850 г.!</li>
+                 <li><strong>1858</strong> (<code>DGS 007577788</code> к. 797): 8 лет, д. Байкалова.</li>
+                 <li><strong>1870/71</strong> (<code>DGS 007583472</code> к. 952): 21 год (рядом братья Пётр 11 и «Михаилъ же» 5!).</li>
+                 <li><strong>1876</strong> (<code>DGS 007583472</code> к. 743, Деревни Березовой Выселок): 27 лет, <strong>1-я жена Марфа Михайлова (22)</strong>.</li>
+                 <li><strong>1897</strong> (Лист № 29, кадры <code>00210–00211</code>): хозяин двора, записан 55 лет (округление реальных 46–47), <strong>2-я жена Федосья Васильева (40)</strong>, 7 детей!</li>
+               </ul>
+               <div class="doc-links">
+                 <a class="doc-chip" href="scans/007586843_00210.jpg" data-lb-title="Перепись 1897 г. — Титул двора (Л. 29)" data-lb-sub="кадр 00210">📄 Титул (1897)</a>
+                 <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Семья Михаила Степанова" data-lb-sub="кадр 00211">📄 Семья (1897)</a>
+               </div>`
+      },
+      fedosya: {
+        title: "Федосья Васильева (~1857) & Марфа Михайлова (~1854)",
+        body: `<p><strong>Марфа Михайлова (1-я жена):</strong> 🟢 22 года в исповедной ведомости 1876 г. (<code>DGS 007583472</code> к. 743); вероятно умерла в ~1877–1880 гг.</p>
+               <p><strong>Федосья Васильева (2-я жена, прапрапрабабушка Матвея):</strong> 🟢 40 лет в 1897 г. (д. 4076 Л. 29, кадр 00211), крест. из госуд., ткание холста, мать Константина и 6 его братьев/сестёр.</p>
+               <div class="doc-links"><a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Федосья Васильева (стр. 2)" data-lb-sub="кадр 00211">📄 Скан 1897</a></div>`
+      },
+      siblings_km: {
+        title: "Братья и сёстры Константина (1897) + дяди Пётр и Михаил-мл.",
+        body: `<p><strong>Дети Михаила Степанова и Федосьи Васильевой (🟢 Л. 29, кадр 00211):</strong> Прокопий (15), Анна (14), Софья (13), <strong>Константин (11 / род. 02.10.1882)</strong>, Архип (9), Елисавета (5), Елена (1).</p>
+               <p><strong>Родные дяди и тётя Константина (дети Степана Матвеева, 🟢 1870/76/97):</strong> Анисия (~1855), <strong>Пётр Степанов (~1859, Л. 30)</strong> и <strong>Михаил-младший (~1866, Л. 2)</strong>.</p>
+               <div class="doc-links">
+                 <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Лист № 29" data-lb-sub="кадр 00211">📄 Лист 29</a>
+                 <a class="doc-chip" href="scans/007586843_00213.jpg" data-lb-title="Перепись 1897 г. — Брат Пётр Степанов (Л. 30)" data-lb-sub="кадр 00213">📄 Лист 30</a>
+               </div>`
+      },
+      konstantin: {
+        title: "Константин Михайлович Кугаевский (02.10.1882 – 14.10.1937)",
+        body: `<p><strong>Статус:</strong> прапрадед Матвея. 🟢 Письмо РУФСБ по Тюменской обл. от 09.11.2026 № 126/К-1787 (дело <strong>Р-2032</strong>) + 🟢 скан переписи 1897 г. (Л. 29).</p>
+               <p>Колхозник д. Берёзовка, неграмотный, из крестьян-середняков. Арестован 12.09.1937, осуждён тройкой УНКВД 10.10.1937 (п. 10 ст. 58), расстрелян 14.10.1937 в Тобольске, реабилитирован 30.12.1956.</p>
+               <div class="doc-links">
+                 <a class="doc-chip" href="docs/fsb_r2032_p1.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — стр. 1" data-lb-sub="Дело № Р-2032">📜 ФСБ стр. 1</a>
+                 <a class="doc-chip" href="docs/fsb_r2032_p2.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — стр. 2" data-lb-sub="Дело № Р-2032">📜 ФСБ стр. 2</a>
+                 <a class="doc-chip" href="docs/fsb_r2032_p3.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — стр. 3" data-lb-sub="Дело № Р-2032">📜 ФСБ стр. 3</a>
+                 <a class="doc-chip" href="scans/007586843_00211.jpg" data-lb-title="Перепись 1897 г. — Константин в детстве (стр. 4)" data-lb-sub="кадр 00211">📄 Скан 1897</a>
+               </div>`
+      },
+      anisia: {
+        title: "Анисия (Анисья) […] Кугаевская (род. ~1889–1890)",
+        body: `<p><strong>Статус:</strong> прапрабабушка Матвея (🟢 письмо РУФСБ № 126/К-1787: 47 лет в сентябре 1937 г., колхозница д. Берёзовка).</p>
+               <div class="doc-links"><a class="doc-chip" href="docs/fsb_r2032_p1.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — стр. 1" data-lb-sub="Дело № Р-2032">📜 Письмо ФСБ</a></div>`
+      },
+      fedor_k: {
+        title: "Фёдор Константинович Кугаевский",
+        body: `<p><strong>Статус:</strong> прадед Матвея. 🟢 Биографические факты об отце В. Ф. Кугаевского (<code>okrlib.ru</code>, <code>ugra-news.ru</code>) + 🟡 ФИО из семьи.</p>
+               <p><strong>⚠️ Главное звено к документальной проверке:</strong> в анкете НКВД от 12.09.1937 (дело Р-2032) Фёдор не указан (вероятно, уже жил отдельно на севере учителем, либо отец скрыл старшего сына на допросе; самому Валерию Фёдоровичу в детстве в 1940–1950-х гг. до реабилитации 1956 г. говорили, что дед «рано умер»). Чтобы на 100% документально подтвердить связку с Константином Михайловичем (1882–1937), нужны: <strong>справка ЗАГС о рождении В.Ф. (26.01.1945) / браке Ф.К.</strong>, <strong>личное дело учителя в Госархиве Югры</strong> (<code>gahmao.ru</code>) и <strong>похозяйственные книги Ф. Р-1050 (д. Берёзовка)</strong>.</p>`
+      },
+      mother_v: {
+        title: "[…] Николаевна (урожд. Нартымова?)",
+        body: `<p><strong>Статус:</strong> прабабушка Матвея (⚪ сильная гипотеза — старшая сестра С. Н. Нартымова из с. Елизарово; проверка через семью / ЗАГС).</p>`
+      },
+      siblings_fk: {
+        title: "Сёстры и братья прадеда Фёдора Константиновича",
+        body: `<p><strong>Статус:</strong> 🟢 письмо РУФСБ № 126/К-1787 (сент. 1937 г.): <strong>Мария</strong> (20), <strong>Пелагея</strong> (12), <strong>Андрей</strong> (11), <strong>Николай</strong> (6) — все д. Берёзовка.</p>
+               <div class="doc-links"><a class="doc-chip" href="docs/fsb_r2032_p1.jpg" data-lb-title="Письмо РУФСБ № 126/К-1787 — стр. 1" data-lb-sub="Дело № Р-2032">📜 Письмо ФСБ</a></div>`
+      },
+      valery: {
+        title: "Валерий Фёдорович Кугаевский (род. 26.01.1945)",
+        body: `<p><strong>Статус:</strong> дед Матвея (🟢 <code>okrlib.ru</code>, <code>ugra-news.ru</code>, <code>oktregion.ru</code>). Поэт («Серебряная Обь»), связист, Почётный гражданин Октябрьского р-на ХМАО — Югры.</p>`
+      },
+      lyubov: {
+        title: "Любовь Кугаевская",
+        body: `<p><strong>Статус:</strong> бабушка Матвея (🟢 <code>okrlib.ru</code>). Радистка и телефонистка Октябрьского узла связи.</p>`
+      },
+      nartymov: {
+        title: "Сергей Николаевич Нартымов (01.01.1924 – 20.10.1991)",
+        body: `<p><strong>Статус:</strong> двоюродный прадед / дядя В. Ф. Кугаевского (🟢 <code>oktregion.ru</code>). Участник ВОВ, редактор газеты, основатель Октябрьского архива.</p>`
+      },
+      fedor_v: {
+        title: "Фёдор Валерьевич и Антонина Юрьевна Кугаевские",
+        body: `<p><strong>Статус:</strong> сын Валерия Фёдоровича и Любови, его супруга Антонина Юрьевна; родители Матвея, Алексея и Никиты Кугаевских (🟡 семья + 🟢 <code>okrlib.ru</code>).</p>`
+      },
+      svetlana_v: {
+        title: "Светлана Валерьевна и Сергей Патрактиновы",
+        body: `<p><strong>Статус:</strong> дочь Валерия Фёдоровича и Любови Кугаевских (урожд. Кугаевская) и её супруг Сергей Патрактинов (🟡 семья). Дети: <strong>Валерий Патрактинов</strong> и <strong>Людмила Богданова</strong>.</p>`
+      },
+      nadezhda_v: {
+        title: "Надежда Валерьевна и Андрей Сухановы",
+        body: `<p><strong>Статус:</strong> дочь Валерия Фёдоровича и Любови Кугаевских (урожд. Кугаевская) и её супруг Андрей Суханов (🟡 семья). Сыновья: <strong>Анатолий Суханов</strong> и <strong>Александр Суханов</strong>.</p>`
+      },
+      matvey: {
+        title: "Матвей, Алексей и Никита Кугаевские",
+        body: `<p><strong>Статус:</strong> поколение 0 — сыновья Фёдора Валерьевича Кугаевского. <strong>Матвей Фёдорович</strong> — инициатор генеалогического исследования и прямой тёзка пра(4)деда <strong>Матвея Еремеева Кугаевского</strong> (~1805–1834)!</p>`
+      },
+      patraktinovy: {
+        title: "Валерий Патрактинов и Людмила Богданова",
+        body: `<p><strong>Статус:</strong> поколение 0 — внуки Валерия Фёдоровича и Любови Кугаевских, дети Светланы Валерьевны Патрактиновой (🟡 семья).</p>`
+      },
+      sukhanovy: {
+        title: "Анатолий Суханов и Александр Суханов",
+        body: `<p><strong>Статус:</strong> поколение 0 — внуки Валерия Фёдоровича и Любови Кугаевских, сыновья Надежды Валерьевны Сухановой (🟡 семья; светлая память Анатолию Суханову).</p>`
+      }
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const modal = document.getElementById("modal");
+    document.querySelectorAll(".person-card").forEach(card => {
+      card.addEventListener("click", e => {
+        if (e.target.closest("a")) return;
+        const d = details[card.dataset.id];
+        if (!d) return;
+        document.getElementById("mTitle").textContent = d.title;
+        document.getElementById("mBody").innerHTML = d.body;
+        modal.classList.add("open");
+      });
+    });
+    document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbSub = document.getElementById("lbSub");
+    const lbOpen = document.getElementById("lbOpen");
+
+    function openLightbox(href, title, sub) {
+      lbImg.classList.remove("zoomed");
+      lbImg.src = href;
+      lbTitle.textContent = title || "Архивный документ";
+      lbSub.textContent = sub || "";
+      lbOpen.href = href;
+      lightbox.classList.add("open");
+    }
+
+    document.addEventListener("click", e => {
+      const link = e.target.closest("a[data-lb-title]");
+      if (!link) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(link.getAttribute("href"), link.dataset.lbTitle, link.dataset.lbSub);
+    });
+
+    lbImg.addEventListener("click", () => lbImg.classList.toggle("zoomed"));
+    document.getElementById("lbZoom").addEventListener("click", () => lbImg.classList.toggle("zoomed"));
+    document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (lightbox.classList.contains("open")) lightbox.classList.remove("open");
+        else if (modal.classList.contains("open")) modal.classList.remove("open");
+      }
+    });
+  </script>
+</body>
+</html>
